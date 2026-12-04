@@ -390,6 +390,274 @@ footer {
   color: #786b5e;
 }
 
+/* HERBAL SHOP WORK AREA */
+
+.work-area {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 25px;
+  padding: 25px 10px 15px;
+}
+
+/* BALANCE SCALE */
+
+.scale {
+  width: 145px;
+  text-align: center;
+  position: relative;
+  padding: 15px 5px;
+}
+
+.scale-beam {
+  width: 112px;
+  height: 7px;
+  background: #92775d;
+  border-radius: 8px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.scale-support {
+  width: 6px;
+  height: 65px;
+  background: #b99b7c;
+  margin: 0 auto;
+}
+
+.scale-strings {
+  width: 78px;
+  height: 34px;
+  display: flex;
+  justify-content: space-between;
+  margin: -65px auto 0;
+}
+
+.scale-strings span {
+  width: 2px;
+  height: 34px;
+  background: #92775d;
+}
+
+.scale-pan {
+  width: 88px;
+  height: 18px;
+  background: #c5aa87;
+  border: 2px solid #92775d;
+  border-radius: 0 0 50% 50%;
+  margin: 0 auto;
+}
+
+.scale-base {
+  width: 65px;
+  height: 10px;
+  background: #92775d;
+  border-radius: 8px;
+  margin: 12px auto 0;
+}
+
+.scale-label {
+  font-size: 11px;
+  color: #92775d;
+  margin-top: 10px;
+}
+
+/* HERBAL PAPER PACKAGES */
+
+.herbal-packages {
+  width: 125px;
+  text-align: center;
+  padding-bottom: 15px;
+}
+
+.herb-package {
+  width: 75px;
+  height: 43px;
+  background: #e8d8b9;
+  border: 1px solid #b99b7c;
+  margin: -7px auto 0;
+  position: relative;
+  transform: rotate(-4deg);
+  box-shadow: 0 3px 4px rgba(75, 55, 38, 0.1);
+}
+
+.herb-package::before {
+  content: "";
+  position: absolute;
+  left: 34px;
+  top: 0;
+  width: 5px;
+  height: 100%;
+  background: #b98789;
+}
+
+.herb-package::after {
+  content: "";
+  position: absolute;
+  top: 18px;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: #b98789;
+}
+
+.package-two {
+  transform: rotate(5deg);
+  background: #dfcdb0;
+}
+
+.package-three {
+  transform: rotate(-2deg);
+}
+
+.parcel-label {
+  font-size: 11px;
+  color: #92775d;
+  margin-top: 14px;
+}
+
+/* TWO HERBAL GLASS JARS */
+
+.herb-jars {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  padding-bottom: 15px;
+}
+
+.herb-jar {
+  width: 48px;
+  height: 75px;
+  position: relative;
+  border: 2px solid rgba(146, 119, 93, 0.65);
+  border-radius: 8px 8px 12px 12px;
+  background: rgba(255, 253, 248, 0.55);
+  text-align: center;
+  padding-top: 40px;
+}
+
+.jar-lid {
+  position: absolute;
+  top: -7px;
+  left: 5px;
+  width: 34px;
+  height: 9px;
+  border-radius: 3px;
+  background: #b99b7c;
+}
+
+.jar-content {
+  position: absolute;
+  bottom: 12px;
+  left: 5px;
+  width: 34px;
+  height: 25px;
+  border-radius: 5px;
+}
+
+.goji {
+  background:
+    radial-gradient(ellipse, #b98789 35%, transparent 40%) 0 0 / 12px 12px,
+    #e7d5c5;
+}
+
+.chrysanthemum {
+  background:
+    radial-gradient(circle, #d6c49a 35%, transparent 40%) 0 0 / 12px 12px,
+    #eee4cf;
+}
+
+.herb-jar span {
+  font-size: 9px;
+  color: #786b5e;
+  position: absolute;
+  bottom: -17px;
+  left: 0;
+  width: 100%;
+}
+
+/* SUSU */
+
+.susu-helper {
+  text-align: center;
+  padding: 10px 5px 15px;
+}
+
+.susu-cat {
+  width: 68px;
+  height: 65px;
+  background: #fffdf8;
+  border: 2px solid #c8c0b5;
+  border-radius: 45% 45% 42% 42%;
+  margin: auto;
+  position: relative;
+}
+
+.susu-patch {
+  position: absolute;
+  top: 2px;
+  right: 9px;
+  width: 19px;
+  height: 15px;
+  background: #4d4945;
+  border-radius: 50%;
+  transform: rotate(-20deg);
+}
+
+.susu-eyes::before,
+.susu-eyes::after {
+  content: "";
+  position: absolute;
+  top: 29px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #4d4945;
+}
+
+.susu-eyes::before {
+  left: 18px;
+}
+
+.susu-eyes::after {
+  right: 18px;
+}
+
+.susu-nose {
+  position: absolute;
+  top: 38px;
+  left: 30px;
+  width: 6px;
+  height: 5px;
+  background: #b98789;
+  border-radius: 50%;
+}
+
+.susu-tail {
+  position: absolute;
+  right: -13px;
+  bottom: 0;
+  width: 18px;
+  height: 27px;
+  border: 5px solid #fffdf8;
+  border-left: none;
+  border-radius: 0 18px 18px 0;
+}
+
+.susu-label {
+  font-size: 11px;
+  color: #92775d;
+  margin-top: 10px;
+}
+
+@media (max-width: 600px) {
+  .work-area {
+    gap: 20px 10px;
+    justify-content: center;
+  }
+}
+
 </style>
 </head>
 
@@ -595,24 +863,24 @@ footer {
 </footer>
 <script>
 const herbData = {
-  "杞子": ["✿", "明目・看清方向", "慢慢來，你會逐漸看見前方的路。"],
-  "蓮子": ["❀", "靜心・保持平靜", "讓心休息一會，平靜會慢慢回來。"],
-  "甘草": ["☘", "回甘・苦盡甘來", "即使今天有點苦，生活仍會有回甘。"],
-  "陳皮": ["◉", "沉澱・時間的轉化", "給自己一點時間，改變正在悄悄發生。"],
-  "紅棗": ["♥", "溫暖・照顧自己", "記得把溫柔留一點給自己。"],
-  "桂圓": ["◎", "圓滿・珍惜當下", "平凡的小日子，也藏着圓滿的溫暖。"],
-  "菊花": ["✿", "清明・自在", "放鬆一點，讓自己自在地呼吸。"],
-  "山楂": ["♡", "放下・慢慢消化", "不必帶着所有事情前行，放下也是一種力量。"],
-  "茯苓": ["▣", "安穩・踏實", "一步一步走，已經是一種很好的前進。"],
-  "山藥": ["☁", "平和・滋養", "好好照顧自己的步伐，不用急。"],
-  "薏米": ["◇", "整理・清理", "整理好心情，再輕輕出發。"],
-  "百合": ["❀", "平靜・柔和", "願你心裡有一片柔軟而安靜的地方。"],
-  "黃耆": ["☀", "活力・力量", "你比自己想像中更有力量。"],
-  "黨參": ["🌱", "恢復・堅持", "慢慢恢復也很好，不需要一下子做到完美。"],
-  "羅漢果": ["○", "清新・舒暢", "深呼吸，讓新的空間慢慢打開。"],
-  "決明子": ["✧", "明亮・洞察", "願你看見事情，也看見自己的可能。"],
-  "麥冬": ["❋", "滋潤・休息", "休息不是停下，而是溫柔地補充自己。"],
-  "芡實": ["◈", "穩固・守護", "守住自己的節奏，慢慢建立內在的安定。"]
+  "杞子": ["✿", "明目・睇清方向", "慢慢嚟，條路會愈睇愈清楚㗎。", "細細粒紅卜卜，護眼小能手"],
+  "蓮子": ["❀", "靜心・唔好亂", "心定一定，煩惱自然靜返落嚟。", "蓮子心帶苦，但最清心"],
+  "甘草": ["☘", "回甘・苦盡甘來", "今日雖然有啲苦，後面一定有甘㗎。", "味甜，調和百藥，湯水好拍檔"],
+  "陳皮": ["◉", "沉澱・越陳越靚", "畀啲時間自己，好嘢慢慢嚟。", "越陳越矜貴，香氣清新"],
+  "紅棗": ["♥", "溫暖・疼惜自己", "記得留啲溫柔畀自己呀。", "甜甜地暖笠笠，補氣養血"],
+  "桂圓": ["◎", "圓滿・珍惜當下", "平凡日子，其實都好圓滿。", "圓碌碌，甜甜地，補心安神"],
+  "菊花": ["✿", "清明・自在", "鬆啲啲，自自然然咁呼吸。", "清清哋，消火明目"],
+  "山楂": ["♡", "放下・慢慢消化", "唔使咩都揹住行，放低都係本事。", "酸酸甜甜，幫手消滯開胃"],
+  "茯苓": ["▣", "安穩・踏實", "一步一步行，已經好叻喇。", "袪濕健脾，靜心安神"],
+  "山藥": ["☁", "平和・滋養", "照顧好自己嘅步伐，唔使急。", "即係淮山，滑捋捋，溫和補脾"],
+  "薏米": ["◇", "整理・輕身上路", "執好心情，再輕輕鬆鬆出發。", "袪濕高手，湯水常客"],
+  "百合": ["❀", "平靜・柔和", "願你心入面有一片軟綿綿嘅靜土。", "潤肺安神，白白淨淨"],
+  "黃耆": ["☀", "活力・有力量", "你比自己想像中叻好多㗎！", "即係北芪，補氣之王"],
+  "黨參": ["🌱", "恢復・堅持", "慢慢回氣都得，唔使一步到位。", "溫和補氣，細水長流"],
+  "羅漢果": ["○", "清新・舒暢", "深呼吸，畀自己多啲空間。", "甜而不膩，潤喉清熱"],
+  "決明子": ["✧", "明亮・睇通睇透", "睇清件事，亦睇到自己嘅可能。", "護眼明目，通腸清熱"],
+  "麥冬": ["❋", "滋潤・休息下", "休息唔係停低，係溫柔咁充電。", "養陰潤燥，清心除煩"],
+  "芡實": ["◈", "穩固・守住自己", "揸穩自己嘅節奏，內心慢慢穩陣。", "健脾固本，口感粉糯"],
 };
 
 document.querySelectorAll(".drawer").forEach(drawer => {
