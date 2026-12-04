@@ -474,6 +474,65 @@ header p { margin: 0; color: var(--soft); font-size: 13px; }
   .paper.is-burning { animation: none; opacity: 0; transition: opacity 2s; -webkit-mask-image: none; mask-image: none; }
 }
 
+/* ===== 第 3 輪：出院處方 ===== */
+a.btn { display: inline-block; text-decoration: none; }
+.discharge-row { margin-top: 20px; }
+.discharge-row[hidden] { display: none; }
+
+.rx-overlay {
+  position: fixed; inset: 0; z-index: 50;
+  display: flex; align-items: flex-start; justify-content: center;
+  padding: 18px 14px;
+  overflow-y: auto;
+  background: rgba(120, 107, 94, 0.45);
+}
+.rx-overlay[hidden] { display: none; }
+.rx-box { width: 100%; max-width: 340px; margin: auto; animation: rx-in 0.5s cubic-bezier(0.3, 1.3, 0.5, 1); }
+@keyframes rx-in { from { opacity: 0; transform: translateY(24px) scale(0.94); } to { opacity: 1; transform: none; } }
+
+/* 鹽水袋（彩虹珠） */
+.iv { position: relative; width: 100px; height: 138px; margin: 0 auto -4px; }
+.iv-hook { position: absolute; top: 0; left: 50%; width: 20px; height: 12px; margin-left: -10px; border: 3px solid #9aa6a8; border-bottom: 0; border-radius: 12px 12px 0 0; }
+.iv-bag {
+  position: absolute; top: 10px; left: 14px;
+  width: 72px; height: 90px;
+  background: rgba(255, 253, 248, 0.6);
+  border: 2px solid #c3ccce;
+  border-radius: 14px 14px 34px 34px;
+  overflow: hidden;
+  box-shadow: inset 4px 0 8px rgba(255, 255, 255, 0.7);
+}
+.iv-bag span { position: absolute; width: 13px; height: 13px; border-radius: 50%; box-shadow: inset -2px -2px 3px rgba(60, 50, 40, 0.15), inset 2px 2px 3px rgba(255, 255, 255, 0.6); }
+.iv-tube { position: absolute; left: 50%; top: 100px; width: 2px; height: 30px; margin-left: -1px; background: #c3ccce; }
+.iv-drip { position: absolute; left: 50%; top: 104px; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; background: #9fb8bd; opacity: 0; animation: iv-drop 2.4s ease-in infinite; }
+@keyframes iv-drop { 0% { opacity: 0; transform: translateY(0); } 15% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; transform: translateY(26px); } }
+
+/* 處方卡：六種莫蘭迪色 */
+.rx-card {
+  padding: 22px 20px 20px;
+  background: var(--card-bg); border: 1px solid var(--card-border);
+  border-radius: 12px; text-align: center;
+  box-shadow: 0 8px 20px rgba(75, 55, 38, 0.18);
+}
+.rx-title { margin: 0 0 12px; font-size: 13px; color: var(--soft); letter-spacing: 1px; }
+.rx-title .zh { display: block; }
+.rx-token { width: 58px; height: 58px; margin: 0 auto 12px; display: grid; place-items: center; border-radius: 50%; background: var(--token-bg); color: var(--token-ink); font-size: 30px; }
+.rx-card h3 { margin: 0 0 6px; font-size: 20px; font-weight: 600; }
+.rx-meaning { margin: 0 0 12px; font-size: 14px; font-weight: 600; color: var(--token-ink); }
+.rx-en, .rx-zh { margin: 6px 0; font-size: 14px; }
+.rx-en { padding-top: 12px; border-top: 1px solid var(--card-border); }
+.rx-sign { margin: 14px 0 0; font-size: 12px; color: var(--soft); font-style: italic; }
+.rx-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+
+.tone-blue  { --card-bg: #dde4e6; --card-border: #b7c4c9; --token-bg: #c9d5d8; --token-ink: #6f8790; }
+.tone-lilac { --card-bg: #e6e1e8; --card-border: #c4bccb; --token-bg: #d3ccd9; --token-ink: #857a90; }
+.tone-rose  { --card-bg: #eddedb; --card-border: #cfb3ae; --token-bg: #e0c9c5; --token-ink: #9b7570; }
+.tone-ochre { --card-bg: #ece4d0; --card-border: #d2c49d; --token-bg: #e0d4b5; --token-ink: #9a8752; }
+.tone-sage  { --card-bg: #e1e6d9; --card-border: #bcc6ae; --token-bg: #d0d9c3; --token-ink: #7a8a68; }
+.tone-clay  { --card-bg: #e8dfd5; --card-border: #c8b6a3; --token-bg: #d9cbbb; --token-ink: #8f7762; }
+
+@media (prefers-reduced-motion: reduce) { .rx-box, .iv-drip { animation: none; } }
+
 footer { text-align: center; padding: 6px 20px 30px; font-size: 11px; color: var(--soft); letter-spacing: 1px; }
 
 @media (max-width: 480px) {
@@ -571,9 +630,9 @@ footer { text-align: center; padding: 6px 20px 30px; font-size: 11px; color: var
   </div>
 
   <section class="stage" id="redStage" hidden>
-    <div class="snack-plate" id="snackPlate">🍟</div>
-    <div class="snack-name" id="snackEn">Crisps</div>
-    <div class="zh snack-name-zh" id="snackZh">薯片</div>
+    <div class="snack-plate" id="snackPlate">🍰</div>
+    <div class="snack-name" id="snackEn">Cake</div>
+    <div class="zh snack-name-zh" id="snackZh">蛋糕</div>
     <button class="btn" type="button" id="moreSnack">Another one <span class="zh">再攞一款</span></button>
   </section>
 
@@ -601,6 +660,10 @@ footer { text-align: center; padding: 6px 20px 30px; font-size: 11px; color: var
     </div>
   </section>
 
+  <div class="discharge-row" id="dischargeRow" hidden>
+    <button class="btn" type="button" id="dischargeBtn">Discharge prescription <span class="zh">出院處方</span></button>
+  </div>
+
   <div class="bubble" id="bubble" role="status" aria-live="polite" hidden>
     <div id="bubbleEn"></div>
     <div class="zh" id="bubbleZh"></div>
@@ -608,6 +671,30 @@ footer { text-align: center; padding: 6px 20px 30px; font-size: 11px; color: var
   </div>
 
 </main>
+
+<div class="rx-overlay" id="rx" hidden role="dialog" aria-modal="true" aria-label="Discharge prescription 出院處方">
+  <div class="rx-box">
+    <div class="iv" aria-hidden="true">
+      <span class="iv-hook"></span>
+      <div class="iv-bag" id="ivBag"></div>
+      <span class="iv-tube"></span>
+      <span class="iv-drip"></span>
+    </div>
+    <div class="rx-card tone-clay" id="rxCard">
+      <p class="rx-title">Discharge prescription<span class="zh">出院處方</span></p>
+      <div class="rx-token" id="rxToken">✿</div>
+      <h3 id="rxName"></h3>
+      <p class="rx-meaning zh" id="rxMeaning"></p>
+      <p class="rx-en" id="rxEn"></p>
+      <p class="rx-zh zh" id="rxZh"></p>
+      <p class="rx-sign" id="rxSign"></p>
+      <div class="rx-actions">
+        <a class="btn" href="./">Back to the shop <span class="zh">返去小店</span></a>
+        <button class="btn" type="button" id="rxClose">Close <span class="zh">收好</span></button>
+      </div>
+    </div>
+  </div>
+</div>
 
 <footer>CAT CLINIC · OPEN WHEN YOU NEED IT</footer>
 
@@ -651,10 +738,10 @@ const slipperBtn = document.getElementById("slipperBtn");
 const burnBtn = document.getElementById("burnBtn");
 
 const snacks = [
-  { icon: "🍟", en: "Crisps",         zh: "薯片" },
+  { icon: "🍰", en: "Cake",           zh: "蛋糕" },
   { icon: "🧋", en: "Bubble tea",     zh: "珍珠奶茶" },
   { icon: "🧇", en: "Egg waffle",     zh: "雞蛋仔" },
-  { icon: "🍞", en: "Pineapple bun",  zh: "菠蘿包" },
+  { icon: "🍔", en: "Hamburger",      zh: "漢堡包" },
   { icon: "🍦", en: "Ice cream",      zh: "雪糕" },
   { icon: "🍪", en: "Cookie",         zh: "曲奇" }
 ];
@@ -694,6 +781,7 @@ function resetBlack() {
   paperText.disabled = false;
   slipperBtn.hidden = false;
   burnBtn.hidden = true;
+  dischargeRow.hidden = true;
 }
 
 function pickHeart(kind) {
@@ -710,6 +798,7 @@ function pickHeart(kind) {
 
   if (kind === "red") {
     showSnack();
+    dischargeRow.hidden = false;
     say("Prescription: one snack. Enjoy.", "處方：小食一份。慢慢食。");
   } else {
     say("Here's a blank paper. Write whatever you like.", "白紙一張，想寫咩都得。");
@@ -749,6 +838,7 @@ burnBtn.addEventListener("click", function () {
     paperWrap.classList.remove("is-ashing");
     say("Burned. Feel a little lighter? If it still feels heavy, tell someone you trust.",
         "燒咗就輕啲喇。如果仲係好重，同信任嘅人講下都好。");
+    dischargeRow.hidden = false;
   }, 2800);
 });
 
@@ -760,7 +850,71 @@ againBtn.addEventListener("click", function () {
   blackStage.hidden = true;
   bubble.hidden = true;
   againBtn.hidden = true;
+  dischargeRow.hidden = true;
 });
+
+/* ===== 第 3 輪：出院處方 ===== */
+const dischargeRow = document.getElementById("dischargeRow");
+const rx = document.getElementById("rx");
+const rxClose = document.getElementById("rxClose");
+
+/* [符號, 英文名, 意思, 英文訊息, 中文訊息, 顏色] */
+const herbs = {
+  "杞子":   ["✿", "Goji",                  "明目・睇清方向",   "Take it slowly. The road gets clearer as you go.",            "慢慢嚟，條路會愈睇愈清楚㗎。",       "blue"],
+  "蓮子":   ["❀", "Lotus seed",            "靜心・唔好亂",     "Let your heart settle, and the worries will quiet down.",     "心定一定，煩惱自然靜返落嚟。",       "lilac"],
+  "甘草":   ["☘", "Liquorice root",        "回甘・苦盡甘來",   "A bitter day can still end in something sweet.",              "今日雖然有啲苦，後面一定有甘㗎。",   "ochre"],
+  "陳皮":   ["◉", "Aged tangerine peel",   "沉澱・越陳越靚",   "Give yourself time. Good things get better with age.",        "畀啲時間自己，好嘢慢慢嚟。",         "ochre"],
+  "紅棗":   ["♥", "Red date",              "溫暖・疼惜自己",   "Save a little gentleness for yourself.",                      "記得留啲溫柔畀自己呀。",             "rose"],
+  "桂圓":   ["◎", "Longan",                "圓滿・珍惜當下",   "Ordinary days are quietly complete.",                         "平凡日子，其實都好圓滿。",           "rose"],
+  "菊花":   ["✿", "Chrysanthemum",         "清明・自在",       "Loosen up and breathe easy.",                                 "鬆啲啲，自自然然咁呼吸。",           "blue"],
+  "山楂":   ["♡", "Hawthorn",              "放下・慢慢消化",   "You don't have to carry everything. Putting it down is strength too.", "唔使咩都揹住行，放低都係本事。", "sage"],
+  "茯苓":   ["▣", "Poria",                 "安穩・踏實",       "One step at a time is already doing well.",                   "一步一步行，已經好叻喇。",           "clay"],
+  "山藥":   ["☁", "Chinese yam",           "平和・滋養",       "Look after your own pace. No need to rush.",                  "照顧好自己嘅步伐，唔使急。",         "sage"],
+  "薏米":   ["◇", "Job's tears",           "整理・輕身上路",   "Tidy up your mood, then set off lightly.",                    "執好心情，再輕輕鬆鬆出發。",         "sage"],
+  "百合":   ["❀", "Lily bulb",             "平靜・柔和",       "May there be a soft, quiet place inside you.",                "願你心入面有一片軟綿綿嘅靜土。",     "lilac"],
+  "黃耆":   ["☀", "Astragalus",            "活力・有力量",     "You're stronger than you think.",                             "你比自己想像中叻好多㗎！",           "rose"],
+  "黨參":   ["🌱", "Codonopsis",           "恢復・堅持",       "Recovering slowly is fine. It doesn't have to happen all at once.", "慢慢回氣都得，唔使一步到位。",   "clay"],
+  "羅漢果": ["○", "Monk fruit",            "清新・舒暢",       "Take a deep breath and give yourself more room.",             "深呼吸，畀自己多啲空間。",           "ochre"],
+  "決明子": ["✧", "Cassia seed",           "明亮・睇通睇透",   "See the matter clearly, and see your own possibilities.",     "睇清件事，亦睇到自己嘅可能。",       "blue"],
+  "麥冬":   ["❋", "Ophiopogon",            "滋潤・休息下",     "Rest isn't stopping. It's recharging gently.",                "休息唔係停低，係溫柔咁充電。",       "lilac"],
+  "芡實":   ["◈", "Euryale seed",          "穩固・守住自己",   "Hold your own rhythm and the inside grows steady.",           "揸穩自己嘅節奏，內心慢慢穩陣。",     "clay"]
+};
+
+/* 鹽水袋入面嘅彩虹珠（同主頁彩虹雨同一組莫蘭迪色） */
+(function () {
+  const colours = ["#c99a96", "#d4aa86", "#d9c58f", "#a9b99a", "#9fb8bd", "#9ba7c4", "#b5a3c4"];
+  const bag = document.getElementById("ivBag");
+  for (let i = 0; i < 15; i++) {
+    const b = document.createElement("span");
+    b.style.background = colours[i % colours.length];
+    b.style.left = (4 + (i % 4) * 15 + (Math.floor(i / 4) % 2) * 6) + "px";
+    b.style.bottom = (4 + Math.floor(i / 4) * 12) + "px";
+    bag.appendChild(b);
+  }
+})();
+
+function openRx() {
+  const names = Object.keys(herbs);
+  const name = names[Math.floor(Math.random() * names.length)];
+  const h = herbs[name];
+
+  document.getElementById("rxToken").textContent = h[0];
+  document.getElementById("rxName").textContent = h[1] + " " + name;
+  document.getElementById("rxMeaning").textContent = h[2];
+  document.getElementById("rxEn").textContent = h[3];
+  document.getElementById("rxZh").textContent = h[4];
+  document.getElementById("rxSign").textContent = "Dr. " + today.en + " " + today.zh + "醫生";
+  document.getElementById("rxCard").className = "rx-card tone-" + h[5];
+
+  rx.hidden = false;
+  rxClose.focus();
+}
+function closeRx() { rx.hidden = true; document.getElementById("dischargeBtn").focus(); }
+
+document.getElementById("dischargeBtn").addEventListener("click", openRx);
+rxClose.addEventListener("click", closeRx);
+rx.addEventListener("click", function (e) { if (e.target === rx) closeRx(); });
+document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !rx.hidden) closeRx(); });
 </script>
 </body>
 </html>
