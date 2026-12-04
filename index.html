@@ -1029,6 +1029,44 @@ footer {
   .susu-peek { transition: none; }
   .susu-peek-eye, .susu-peek-meow { animation: none !important; }
 }
+  /* Clinic wooden door bell */
+
+.clinic-entry {
+  text-align: center;
+  margin-top: 18px;
+}
+
+.clinic-bell {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  margin: 0 auto 8px;
+  background: #c5a77e;
+  border: 1px solid #a98b65;
+  border-radius: 50% 50% 45% 45%;
+  box-shadow: 0 2px 3px rgba(90, 70, 50, 0.15);
+}
+
+.clinic-bell::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 6px;
+  width: 5px;
+  height: 4px;
+  background: #a98b65;
+  border-radius: 4px 4px 0 0;
+}
+
+.clinic-bell span {
+  position: absolute;
+  bottom: -4px;
+  left: 6px;
+  width: 5px;
+  height: 5px;
+  background: #a98b65;
+  border-radius: 50%;
+}
 </style>
 </head>
 
