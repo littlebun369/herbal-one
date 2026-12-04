@@ -1122,19 +1122,6 @@ const herbData = {
   "芡實": ["◈", "穩固・守住自己", "揸穩自己嘅節奏，內心慢慢穩陣。", "健脾固本，口感粉糯"],
 };
 
-document.querySelectorAll(".drawer").forEach(drawer => {
-  drawer.addEventListener("click", () => {
-    const herbName = drawer.querySelector("span:nth-child(2)").textContent.trim();
-    const data = herbData[herbName];
-
-    if (!data) return;
-
-    document.getElementById("herbToken").textContent = data[0];
-    document.getElementById("herbName").textContent = herbName;
-    document.getElementById("herbMeaning").textContent = data[1];
-    document.getElementById("herbMessage").textContent = data[2];
-  });
-});
 </script>
 </body>
 </html>
