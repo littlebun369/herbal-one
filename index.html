@@ -658,6 +658,81 @@ footer {
   }
 }
 
+/* LITTLE INCENSE HOLDER */
+
+.incense-holder {
+  width: 100px;
+  height: 115px;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 15px;
+}
+
+.incense-base {
+  width: 75px;
+  height: 17px;
+  background: #b99b7c;
+  border: 2px solid #92775d;
+  border-radius: 5px 5px 10px 10px;
+  position: absolute;
+  bottom: 10px;
+}
+
+.incense-stick {
+  width: 3px;
+  height: 75px;
+  background: #92775d;
+  position: absolute;
+  bottom: 26px;
+  border-radius: 3px;
+  transform-origin: bottom;
+}
+
+.stick-one {
+  transform: rotate(-12deg);
+  left: 35px;
+}
+
+.stick-two {
+  transform: rotate(2deg);
+  left: 49px;
+}
+
+.stick-three {
+  transform: rotate(13deg);
+  left: 63px;
+}
+
+.incense-smoke {
+  position: absolute;
+  width: 12px;
+  height: 22px;
+  border-right: 2px solid #b9ad9d;
+  border-radius: 50%;
+  opacity: 0.65;
+  top: 0;
+}
+
+.smoke-one {
+  left: 37px;
+}
+
+.smoke-two {
+  left: 61px;
+  top: 8px;
+}
+
+/* REMOVE OBJECT LABELS */
+
+.scale-label,
+.susu-label,
+.parcel-label,
+.herb-jar span {
+  display: none;
+}
+
 </style>
 </head>
 
@@ -817,26 +892,30 @@ footer {
         </div>
         <div class="scale-pan"></div>
         <div class="scale-base"></div>
-        <div class="scale-label">Herbal Balance</div>
+        
       </div>
 
-      <div class="herbal-packages">
-        <div class="herb-package package-one"></div>
-        <div class="herb-package package-two"></div>
-        <div class="herb-package package-three"></div>
-        <div class="parcel-label">Little Herbal Packages</div>
-      </div>
+      
+<div class="incense-holder">
+  <div class="incense-stick stick-one"></div>
+  <div class="incense-stick stick-two"></div>
+  <div class="incense-stick stick-three"></div>
+  <div class="incense-smoke smoke-one"></div>
+  <div class="incense-smoke smoke-two"></div>
+  <div class="incense-base"></div>
+</div>
+
 
       <div class="herb-jars">
         <div class="herb-jar">
           <div class="jar-lid"></div>
           <div class="jar-content goji"></div>
-          <span>杞子</span>
+          
         </div>
         <div class="herb-jar">
           <div class="jar-lid"></div>
           <div class="jar-content chrysanthemum"></div>
-          <span>菊花</span>
+          
         </div>
       </div>
 
@@ -847,7 +926,7 @@ footer {
           <div class="susu-nose"></div>
           <div class="susu-tail"></div>
         </div>
-        <div class="susu-label">Susu · Little Helper</div>
+        
       </div>
 
     </div>
