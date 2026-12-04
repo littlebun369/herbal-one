@@ -1121,7 +1121,78 @@ const herbData = {
   "麥冬": ["❋", "滋潤・休息下", "休息唔係停低，係溫柔咁充電。", "養陰潤燥，清心除煩"],
   "芡實": ["◈", "穩固・守住自己", "揸穩自己嘅節奏，內心慢慢穩陣。", "健脾固本，口感粉糯"],
 };
+const herbTone = {
+  "杞子": "blue",  "菊花": "blue",  "決明子": "blue",
+  "蓮子": "lilac", "百合": "lilac", "麥冬": "lilac",
+  "紅棗": "rose",  "桂圓": "rose",  "黃耆": "rose",
+  "甘草": "ochre", "陳皮": "ochre", "羅漢果": "ochre",
+  "山楂": "sage",  "薏米": "sage",  "山藥": "sage",
+  "茯苓": "clay",  "黨參": "clay",  "芡實": "clay"
+};
 
+const blessingCard = document.getElementById("blessingCard");
+const potWrap = document.getElementById("potWrap");
+const herbPot = document.getElementById("herbPot");
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let brewTimers = [];
+
+function serveHerb(herbName, drawer) {
+  const data = herbData[herbName];
+  if (!data) return;
+
+  brewTimers.forEach(clearTimeout);
+  brewTimers = [];
+
+  document.querySelectorAll(".drawer.is-picked").forEach(d => d.classList.remove("is-picked"));
+  drawer.classList.add("is-picked");
+
+  // 1. 舊卡收起，藥煲出現，開始煲
+  blessingCard.classList.add("is-waiting");
+  potWrap.classList.add("is-open");
+  herbPot.classList.remove("is-pouring");
+  herbPot.classList.add("is-brewing");
+
+  // 2. 煲夠喇：換內容、傾出
+  brewTimers.push(setTimeout(() => {
+    document.getElementById("herbToken").textContent = data[0];
+    document.getElementById("herbName").textContent = herbName;
+    document.getElementById("herbMeaning").textContent = data[1];
+    document.getElementById("herbMessage").textContent = data[2];
+    document.getElementById("herbTrait").textContent = data[3] ? "🌿 " + data[3] : "";
+
+    blessingCard.className = "blessing-card is-waiting tone-" + (herbTone[herbName] || "clay");
+
+    herbPot.classList.remove("is-brewing");
+    herbPot.classList.add("is-pouring");
+
+    // 3. 訊息卡跳出嚟
+    brewTimers.push(setTimeout(() => {
+      blessingCard.classList.remove("is-waiting");
+    }, reduceMotion ? 0 : 350));
+
+    brewTimers.push(setTimeout(() => {
+      herbPot.classList.remove("is-pouring");
+    }, 1100));
+  }, reduceMotion ? 100 : 1800));
+}
+
+document.querySelectorAll(".drawer").forEach(drawer => {
+  drawer.setAttribute("role", "button");
+  drawer.setAttribute("tabindex", "0");
+
+  const pick = () => {
+    const herbName = drawer.querySelector("span:nth-child(2)").textContent.trim();
+    serveHerb(herbName, drawer);
+  };
+
+  drawer.addEventListener("click", pick);
+  drawer.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      pick();
+    }
+  });
+});
 </script>
 </body>
 </html>
