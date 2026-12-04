@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cat Clinic 貓醫生診所 — A Little Corner</title>
+
+<style>
+:root {
+  --cream: #f5f0e7;
+  --brown: #786b5e;
+  --soft: #a19487;
+  --wood: #b99b7c;
+  --darkwood: #92775d;
+  --wall: #e9dfd0;
+  --coat: #f6f2ea;
+  --mirror: #c9d5d8;
+  --mirror-line: #8fa3ab;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--brown);
+  font-family: Georgia, "Noto Serif TC", serif;
+  line-height: 1.7;
+}
+
+.zh { font-family: "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+
+header { text-align: center; padding: 34px 15px 14px; }
+header a { color: #9b8c7d; text-decoration: none; font-size: 12px; }
+header a:hover { color: var(--brown); }
+header h1 { font-size: 34px; font-weight: normal; letter-spacing: 2px; margin: 18px 0 4px; }
+header p { margin: 0; color: var(--soft); font-size: 13px; }
+
+.clinic {
+  max-width: 640px;
+  margin: 14px auto 40px;
+  padding: 26px 20px 34px;
+  background: var(--wall);
+  border-radius: 20px;
+  text-align: center;
+}
+
+/* 今日當值牌 */
+.duty-sign {
+  display: inline-block;
+  padding: 9px 22px;
+  background: #fffdf8;
+  border: 1px solid #d6c6b1;
+  border-radius: 4px;
+  box-shadow: 0 3px 0 #c9b79f;
+  font-size: 14px;
+}
+.duty-sign .zh { display: block; font-size: 13px; color: var(--soft); }
+
+/* ===== 貓醫生 ===== */
+.doctor {
+  --fur: #fcfbf6;
+  --fur-ear: #f1efe6;
+  --eye: #302d29;
+  position: relative;
+  width: 190px;
+  height: 190px;
+  margin: 26px auto 8px;
+}
+
+.coat {
+  position: absolute;
+  left: 22px; right: 22px; bottom: 0;
+  height: 62px;
+  background: var(--coat);
+  border: 1px solid #d9d0c0;
+  border-radius: 46px 46px 8px 8px;
+}
+.coat::before {
+  content: "";
+  position: absolute;
+  left: 50%; top: 0;
+  width: 0; height: 0;
+  transform: translateX(-50%);
+  border-left: 18px solid transparent;
+  border-right: 18px solid transparent;
+  border-top: 26px solid #e4dccd;
+}
+.coat::after {
+  content: "";
+  position: absolute;
+  left: 50%; top: 28px;
+  width: 2px; height: 34px;
+  background: #d9d0c0;
+}
+
+.cat-head {
+  position: absolute;
+  left: 35px; top: 40px;
+  width: 120px; height: 104px;
+  background: var(--fur);
+  border-radius: 50% 50% 46% 46%;
+  z-index: 2;
+  box-shadow: inset 0 -6px 0 rgba(120, 107, 94, 0.06);
+}
+
+.cat-ear {
+  position: absolute;
+  top: 24px;
+  width: 38px; height: 50px;
+  background: var(--fur-ear);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  z-index: 1;
+}
+.ear-l { left: 36px; transform: rotate(-14deg); }
+.ear-r { right: 36px; transform: rotate(14deg); }
+
+/* 白色斑（只有蘇蘇有） */
+.cat-patch {
+  display: none;
+  position: absolute;
+  top: 8px; left: 56%;
+  width: 20px; height: 14px;
+  background: #353431;
+  border-radius: 60% 45% 55% 40%;
+  transform: rotate(-15deg);
+}
+.doctor.has-patch .cat-patch { display: block; }
+
+.cat-eye {
+  position: absolute;
+  top: 54px;
+  width: 11px; height: 11px;
+  background: var(--eye);
+  border-radius: 50%;
+  animation: blink 5s ease-in-out infinite;
+}
+.cat-eye::after {
+  content: "";
+  position: absolute;
+  top: 2px; left: 2px;
+  width: 3px; height: 3px;
+  background: #fff;
+  border-radius: 50%;
+}
+.eye-l { left: 31px; }
+.eye-r { right: 31px; }
+
+.cat-nose {
+  position: absolute;
+  top: 72px; left: 50%;
+  width: 9px; height: 7px;
+  margin-left: -4.5px;
+  background: #d99b9b;
+  border-radius: 50%;
+}
+.cat-mouth {
+  position: absolute;
+  top: 79px; left: 50%;
+  width: 18px; height: 8px;
+  margin-left: -9px;
+  border-bottom: 2px solid #a8998a;
+  border-radius: 0 0 50% 50%;
+  opacity: 0.55;
+}
+.cat-cheek {
+  position: absolute;
+  top: 74px;
+  width: 15px; height: 9px;
+  background: #e3a9a0;
+  border-radius: 50%;
+  opacity: 0.35;
+}
+.cheek-l { left: 14px; }
+.cheek-r { right: 14px; }
+
+/* 額鏡 */
+.head-band {
+  position: absolute;
+  left: 50%; top: 5px;
+  width: 112px; height: 24px;
+  margin-left: -56px;
+  border-top: 5px solid #9aa6a8;
+  border-radius: 50% 50% 0 0;
+  z-index: 3;
+}
+.head-mirror {
+  position: absolute;
+  left: 50%; top: 2px;
+  width: 36px; height: 36px;
+  margin-left: -18px;
+  background:
+    radial-gradient(circle at 34% 30%, #fff 0 14%, transparent 15%),
+    radial-gradient(circle, #dbe5e7 0 55%, var(--mirror) 100%);
+  border: 4px solid var(--mirror-line);
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(70, 90, 95, 0.2);
+  z-index: 4;
+}
+.head-mirror::after {
+  content: "";
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 8px; height: 8px;
+  margin: -4px 0 0 -4px;
+  background: var(--mirror-line);
+  border-radius: 50%;
+  opacity: 0.35;
+}
+
+/* 名牌 */
+.name-tag {
+  position: absolute;
+  right: 36px; bottom: 16px;
+  padding: 1px 7px;
+  background: #fffdf8;
+  border: 1px solid #d6c6b1;
+  border-radius: 3px;
+  font-size: 9px;
+  color: var(--brown);
+  z-index: 3;
+  transform: rotate(4deg);
+}
+
+@keyframes blink {
+  0%, 93%, 100% { transform: scaleY(1); }
+  96% { transform: scaleY(0.1); }
+}
+
+.disclaimer { margin: 6px 0 0; font-size: 12px; color: var(--soft); }
+.disclaimer .zh { display: block; }
+
+/* ===== 揀一粒心 ===== */
+.pick-title { margin: 30px 0 4px; font-size: 17px; font-weight: normal; }
+.pick-title .zh { display: block; font-size: 14px; color: var(--soft); }
+
+.hearts {
+  display: flex;
+  justify-content: center;
+  gap: 26px;
+  margin: 18px 0 6px;
+}
+
+.heart-btn {
+  width: 118px;
+  padding: 6px 4px 10px;
+  background: none;
+  border: 0;
+  border-radius: 16px;
+  cursor: pointer;
+  color: var(--brown);
+  font-family: inherit;
+  transition: transform 0.25s ease;
+}
+.heart-btn:hover { transform: translateY(-4px) rotate(-2deg); }
+.heart-btn:focus-visible { outline: 2px solid var(--darkwood); outline-offset: 3px; }
+.heart-btn svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 6px 5px rgba(90, 75, 60, 0.18)); }
+.heart-btn .label { display: block; margin-top: 4px; font-size: 12px; line-height: 1.5; }
+.heart-btn .label .zh { display: block; color: var(--soft); }
+
+.heart-btn.is-chosen { animation: heart-pop 0.6s cubic-bezier(0.3, 1.5, 0.5, 1); }
+.hearts.has-pick .heart-btn:not(.is-chosen) { opacity: 0.45; transform: scale(0.92); }
+@keyframes heart-pop {
+  0%   { transform: scale(1); }
+  45%  { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+
+/* ===== 貓醫生對話框 ===== */
+.bubble {
+  position: relative;
+  max-width: 440px;
+  margin: 22px auto 0;
+  padding: 16px 20px;
+  background: #fffdf8;
+  border: 1px solid #dfd2bd;
+  border-radius: 14px;
+  font-size: 14px;
+  box-shadow: 0 4px 10px rgba(75, 55, 38, 0.07);
+}
+.bubble::before {
+  content: "";
+  position: absolute;
+  top: -8px; left: 50%;
+  width: 14px; height: 14px;
+  margin-left: -7px;
+  background: #fffdf8;
+  border-top: 1px solid #dfd2bd;
+  border-left: 1px solid #dfd2bd;
+  transform: rotate(45deg);
+}
+.bubble[hidden] { display: none; }
+.bubble.is-in { animation: bubble-in 0.5s ease; }
+@keyframes bubble-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+.bubble .zh { display: block; margin-top: 4px; color: var(--soft); }
+
+.again {
+  margin-top: 14px;
+  padding: 7px 18px;
+  background: transparent;
+  color: var(--brown);
+  border: 1px solid #c9b79f;
+  border-radius: 20px;
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.again:hover { background: #f3eadc; }
+.again:focus-visible { outline: 2px solid var(--darkwood); outline-offset: 2px; }
+.again[hidden] { display: none; }
+
+footer { text-align: center; padding: 6px 20px 30px; font-size: 11px; color: var(--soft); letter-spacing: 1px; }
+
+@media (max-width: 480px) {
+  header h1 { font-size: 28px; }
+  .clinic { margin: 10px 10px 30px; padding: 22px 12px 28px; }
+  .hearts { gap: 12px; }
+  .heart-btn { width: 108px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cat-eye, .heart-btn.is-chosen, .bubble.is-in { animation: none; }
+  .heart-btn { transition: none; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="./">← Little Shop</a>
+  <h1>Cat Clinic <span class="zh">貓醫生診所</span></h1>
+  <p>A little check-up for the heart. <span class="zh">幫你個心做個小檢查。</span></p>
+</header>
+
+<main class="clinic">
+
+  <div class="duty-sign" id="dutySign">
+    On duty today: Dr. <span id="dutyEn">Susu</span>
+    <span class="zh">今日當值：<span id="dutyZh">蘇蘇</span>醫生</span>
+  </div>
+
+  <div class="doctor" id="doctor" aria-hidden="true">
+    <div class="cat-ear ear-l"></div>
+    <div class="cat-ear ear-r"></div>
+    <div class="coat"></div>
+    <div class="cat-head">
+      <span class="cat-patch"></span>
+      <span class="cat-eye eye-l"></span>
+      <span class="cat-eye eye-r"></span>
+      <span class="cat-cheek cheek-l"></span>
+      <span class="cat-cheek cheek-r"></span>
+      <span class="cat-nose"></span>
+      <span class="cat-mouth"></span>
+    </div>
+    <div class="head-band"></div>
+    <div class="head-mirror"></div>
+    <span class="name-tag" id="nameTag">Susu</span>
+  </div>
+
+  <p class="disclaimer">
+    The doctors here are cats. No real medicine.
+    <span class="zh">呢度嘅醫生係貓，唔會開真藥。</span>
+  </p>
+
+  <h2 class="pick-title">
+    Pick a heart.
+    <span class="zh">揀一粒心。</span>
+  </h2>
+
+  <div class="hearts" id="hearts">
+
+    <button class="heart-btn" type="button" data-heart="red" aria-label="Red heart, happy 紅心，開心">
+      <svg viewBox="0 0 100 92" aria-hidden="true">
+        <defs>
+          <radialGradient id="gRed" cx="34%" cy="28%" r="85%">
+            <stop offset="0%" stop-color="#f0cfc9" stop-opacity="0.92"/>
+            <stop offset="55%" stop-color="#c98d88" stop-opacity="0.72"/>
+            <stop offset="100%" stop-color="#9c5f5b" stop-opacity="0.85"/>
+          </radialGradient>
+        </defs>
+        <path d="M50 87C20 64 4 46 4 28 4 14 15 5 28 5c10 0 18 5 22 13C54 10 62 5 72 5c13 0 24 9 24 23 0 18-16 36-46 59z"
+              fill="url(#gRed)" stroke="#ffffff" stroke-opacity="0.7" stroke-width="2"/>
+        <path d="M17 26c0-6 4-11 10-12" fill="none" stroke="#fff" stroke-opacity="0.85" stroke-width="4" stroke-linecap="round"/>
+        <ellipse cx="30" cy="34" rx="5" ry="3" fill="#fff" fill-opacity="0.55" transform="rotate(-30 30 34)"/>
+      </svg>
+      <span class="label">Happy<span class="zh">開心</span></span>
+    </button>
+
+    <button class="heart-btn" type="button" data-heart="black" aria-label="Black heart, unhappy 黑心，唔開心">
+      <svg viewBox="0 0 100 92" aria-hidden="true">
+        <defs>
+          <radialGradient id="gBlack" cx="34%" cy="28%" r="85%">
+            <stop offset="0%" stop-color="#9a9496" stop-opacity="0.9"/>
+            <stop offset="55%" stop-color="#4f4a4c" stop-opacity="0.82"/>
+            <stop offset="100%" stop-color="#2e2a2c" stop-opacity="0.92"/>
+          </radialGradient>
+        </defs>
+        <path d="M50 87C20 64 4 46 4 28 4 14 15 5 28 5c10 0 18 5 22 13C54 10 62 5 72 5c13 0 24 9 24 23 0 18-16 36-46 59z"
+              fill="url(#gBlack)" stroke="#ffffff" stroke-opacity="0.6" stroke-width="2"/>
+        <path d="M17 26c0-6 4-11 10-12" fill="none" stroke="#fff" stroke-opacity="0.75" stroke-width="4" stroke-linecap="round"/>
+        <ellipse cx="30" cy="34" rx="5" ry="3" fill="#fff" fill-opacity="0.45" transform="rotate(-30 30 34)"/>
+      </svg>
+      <span class="label">Unhappy<span class="zh">唔開心</span></span>
+    </button>
+
+  </div>
+
+  <div class="bubble" id="bubble" role="status" aria-live="polite" hidden>
+    <div id="bubbleEn"></div>
+    <div class="zh" id="bubbleZh"></div>
+    <button class="again" type="button" id="again" hidden>Pick again <span class="zh" style="display:inline;margin:0 0 0 4px">重新揀</span></button>
+  </div>
+
+</main>
+
+<footer>CAT CLINIC · OPEN WHEN YOU NEED IT</footer>
+
+<script>
+/* ===== 今日當值貓醫生（按星期輪班） ===== */
+const doctors = [
+  { en: "Misty",   zh: "Misty",  fur: "#deded9", ear: "#d0d0cb", eye: "#302d29", patch: false },
+  { en: "Mochi",   zh: "Mochi",  fur: "#f1e5d3", ear: "#e4d2b9", eye: "#302923", patch: false },
+  { en: "Susu",    zh: "蘇蘇",   fur: "#fcfbf6", ear: "#f1efe6", eye: "#302d29", patch: true  },
+  { en: "Pudding", zh: "Pudding", fur: "#45454d", ear: "#38383f", eye: "#efe8de", patch: false },
+  { en: "Cream",   zh: "Cream",  fur: "#f1e6d5", ear: "#e8d8bf", eye: "#38332d", patch: false }
+];
+
+const today = doctors[new Date().getDay() % doctors.length];
+const doctorEl = document.getElementById("doctor");
+
+doctorEl.style.setProperty("--fur", today.fur);
+doctorEl.style.setProperty("--fur-ear", today.ear);
+doctorEl.style.setProperty("--eye", today.eye);
+doctorEl.classList.toggle("has-patch", today.patch);
+
+document.getElementById("dutyEn").textContent = today.en;
+document.getElementById("dutyZh").textContent = today.zh;
+document.getElementById("nameTag").textContent = "Dr. " + today.en;
+
+/* ===== 揀心 ===== */
+const heartsEl = document.getElementById("hearts");
+const bubble = document.getElementById("bubble");
+const bubbleEn = document.getElementById("bubbleEn");
+const bubbleZh = document.getElementById("bubbleZh");
+const againBtn = document.getElementById("again");
+
+const lines = {
+  /* 第 2 輪會喺呢度接上：紅心派小食 */
+  red: {
+    en: "Happy today? Lovely. Dr. " + today.en + " is fetching your snack.",
+    zh: "今日開心？好呀。" + today.zh + "醫生去攞你嘅小食喇。"
+  },
+  /* 第 2 輪會喺呢度接上：黑心空白紙、拖鞋、燒紙 */
+  black: {
+    en: "A heavy one. Dr. " + today.en + " is bringing you a blank paper.",
+    zh: "心入面有啲重？" + today.zh + "醫生遞張白紙畀你。"
+  }
+};
+
+function pickHeart(kind) {
+  heartsEl.classList.add("has-pick");
+  heartsEl.querySelectorAll(".heart-btn").forEach(function (b) {
+    b.classList.remove("is-chosen");
+    if (b.dataset.heart === kind) b.classList.add("is-chosen");
+  });
+
+  bubbleEn.textContent = lines[kind].en;
+  bubbleZh.textContent = lines[kind].zh;
+  bubble.hidden = false;
+  againBtn.hidden = false;
+  bubble.classList.remove("is-in");
+  void bubble.offsetWidth;
+  bubble.classList.add("is-in");
+}
+
+heartsEl.addEventListener("click", function (e) {
+  const btn = e.target.closest(".heart-btn");
+  if (btn) pickHeart(btn.dataset.heart);
+});
+
+againBtn.addEventListener("click", function () {
+  heartsEl.classList.remove("has-pick");
+  heartsEl.querySelectorAll(".heart-btn").forEach(function (b) { b.classList.remove("is-chosen"); });
+  bubble.hidden = true;
+  againBtn.hidden = true;
+});
+</script>
+</body>
+</html>
