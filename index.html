@@ -880,6 +880,53 @@ footer {
   .herb-pot, .blessing-card, .pot-wrap { transition: none; }
   .pot-steam span, .pot-lid, .pot-tilt, .drawer { animation: none !important; }
 }
+  /* ===== 細啲嘅百子櫃・盲抽 ===== */
+.cabinet {
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(6, 44px);
+  gap: 6px;
+  max-width: 300px;
+  margin: 18px auto;
+  padding: 12px;
+  border-width: 6px;
+}
+
+.drawer {
+  min-height: 0;
+  gap: 0;
+  justify-content: center;
+}
+
+/* 收埋藥材名（JS 仍然讀得到） */
+.drawer > span:nth-child(2) { display: none; }
+
+.drawer-number {
+  font-size: 11px;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+
+.drawer-handle {
+  width: 18px;
+  height: 5px;
+  margin-top: 0;
+}
+
+/* 藥煲、訊息卡都縮細少少 */
+.pot-wrap.is-open { height: 130px; }
+.herb-pot { transform-origin: bottom center; }
+.pot-wrap.is-open .herb-pot { transform: scale(0.9); }
+
+.blessing-card { max-width: 320px; margin: 18px auto 28px; }
+
+@media (max-width: 600px) {
+  .cabinet {
+    grid-template-rows: repeat(6, 40px);
+    max-width: 260px;
+    gap: 5px;
+    padding: 10px;
+  }
+}
 </style>
 </head>
 
