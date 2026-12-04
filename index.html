@@ -1228,7 +1228,8 @@ document.querySelectorAll(".drawer").forEach(drawer => {
   drawer.setAttribute("tabindex", "0");
 
   const pick = () => {
-    const herbName = drawer.querySelector("span:nth-child(2)").textContent.trim();
+    const herbNames = Object.keys(herbData);
+const herbName = herbNames[Math.floor(Math.random() * herbNames.length)];
     serveHerb(herbName, drawer);
   };
 
