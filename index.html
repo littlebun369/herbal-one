@@ -921,11 +921,17 @@ footer {
 
 @media (max-width: 600px) {
   .cabinet {
-    grid-template-rows: repeat(6, 40px);
-    max-width: 260px;
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: none;
+    grid-auto-rows: 46px;
+    max-width: 100%;
     gap: 5px;
     padding: 10px;
+    border-width: 5px;
   }
+
+  .drawer-number { font-size: 10px; letter-spacing: 0; }
+  .drawer-handle { width: 14px; height: 4px; }
 }
 </style>
 </head>
