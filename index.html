@@ -529,6 +529,41 @@ footer {
 <footer>
   A LITTLE CORNER · A LITTLE WARMTH
 </footer>
+<script>
+const herbData = {
+  "杞子": ["✿", "明目・看清方向", "慢慢來，你會逐漸看見前方的路。"],
+  "蓮子": ["❀", "靜心・保持平靜", "讓心休息一會，平靜會慢慢回來。"],
+  "甘草": ["☘", "回甘・苦盡甘來", "即使今天有點苦，生活仍會有回甘。"],
+  "陳皮": ["◉", "沉澱・時間的轉化", "給自己一點時間，改變正在悄悄發生。"],
+  "紅棗": ["♥", "溫暖・照顧自己", "記得把溫柔留一點給自己。"],
+  "桂圓": ["◎", "圓滿・珍惜當下", "平凡的小日子，也藏着圓滿的溫暖。"],
+  "菊花": ["✿", "清明・自在", "放鬆一點，讓自己自在地呼吸。"],
+  "山楂": ["♡", "放下・慢慢消化", "不必帶着所有事情前行，放下也是一種力量。"],
+  "茯苓": ["▣", "安穩・踏實", "一步一步走，已經是一種很好的前進。"],
+  "山藥": ["☁", "平和・滋養", "好好照顧自己的步伐，不用急。"],
+  "薏米": ["◇", "整理・清理", "整理好心情，再輕輕出發。"],
+  "百合": ["❀", "平靜・柔和", "願你心裡有一片柔軟而安靜的地方。"],
+  "黃耆": ["☀", "活力・力量", "你比自己想像中更有力量。"],
+  "黨參": ["🌱", "恢復・堅持", "慢慢恢復也很好，不需要一下子做到完美。"],
+  "羅漢果": ["○", "清新・舒暢", "深呼吸，讓新的空間慢慢打開。"],
+  "決明子": ["✧", "明亮・洞察", "願你看見事情，也看見自己的可能。"],
+  "麥冬": ["❋", "滋潤・休息", "休息不是停下，而是溫柔地補充自己。"],
+  "芡實": ["◈", "穩固・守護", "守住自己的節奏，慢慢建立內在的安定。"]
+};
 
+document.querySelectorAll(".drawer").forEach(drawer => {
+  drawer.addEventListener("click", () => {
+    const herbName = drawer.querySelector("span:nth-child(2)").textContent.trim();
+    const data = herbData[herbName];
+
+    if (!data) return;
+
+    document.getElementById("herbToken").textContent = data[0];
+    document.getElementById("herbName").textContent = herbName;
+    document.getElementById("herbMeaning").textContent = data[1];
+    document.getElementById("herbMessage").textContent = data[2];
+  });
+});
+</script>
 </body>
 </html>
