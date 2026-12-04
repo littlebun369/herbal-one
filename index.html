@@ -1328,6 +1328,10 @@ function serveHerb(herbName, drawer) {
 
     herbPot.classList.remove("is-brewing");
     herbPot.classList.add("is-pouring");
+        susuPeek.classList.add("is-peeking");
+    brewTimers.push(setTimeout(() => {
+      susuPeek.classList.remove("is-peeking");
+    }, 2800));
 
     // 3. 訊息卡跳出嚟
     brewTimers.push(setTimeout(() => {
