@@ -1314,6 +1314,7 @@ function serveHerb(herbName, drawer) {
   potWrap.classList.add("is-open");
   herbPot.classList.remove("is-pouring");
   herbPot.classList.add("is-brewing");
+    susuPeek.classList.remove("is-peeking");
 
   // 2. 煲夠喇：換內容、傾出
   brewTimers.push(setTimeout(() => {
