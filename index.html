@@ -1425,6 +1425,7 @@ function serveHerb(herbName, drawer) {
     document.getElementById("herbName").textContent = herbName;
     document.getElementById("herbMeaning").textContent = data[1];
     document.getElementById("herbMessage").textContent = data[2];
+        document.getElementById("herbMessageEnglish").textContent = data[4] || "";
     document.getElementById("herbTrait").textContent = data[3] ? "◉ " + data[3] : "";
 
     blessingCard.className = "blessing-card is-waiting tone-" + (herbTone[herbName] || "clay");
