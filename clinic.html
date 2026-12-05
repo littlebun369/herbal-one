@@ -553,7 +553,7 @@ footer { text-align: center; padding: 6px 20px 30px; font-size: 11px; color: var
 
 <header>
   <a href="./">← Little Shop</a>
-  <h1>Cat Clinic <span class="zh">貓醫生診所</span></h1>
+  <h1>Meow Clinic <span class="zh">Meow醫生診所</span></h1>
   <p>A little check-up for the heart. <span class="zh">幫你個心做個小檢查。</span></p>
 </header>
 
@@ -696,7 +696,7 @@ footer { text-align: center; padding: 6px 20px 30px; font-size: 11px; color: var
   </div>
 </div>
 
-<footer>CAT CLINIC · OPEN WHEN YOU NEED IT</footer>
+<footer>MEOW CLINIC · OPEN WHEN YOU NEED IT</footer>
 
 <script>
 /* ===== 今日當值貓醫生（按星期輪班） ===== */
@@ -860,20 +860,20 @@ const rxClose = document.getElementById("rxClose");
 
 /* [符號, 英文名, 意思, 英文訊息, 中文訊息, 顏色] */
 const herbs = {
-  "杞子":   ["✿", "Goji",                  "明目・睇清方向",   "Take it slowly. The road gets clearer as you go.",            "慢慢嚟，條路會愈睇愈清楚㗎。",       "blue"],
-  "蓮子":   ["❀", "Lotus seed",            "靜心・唔好亂",     "Let your heart settle, and the worries will quiet down.",     "心定一定，煩惱自然靜返落嚟。",       "lilac"],
+  "杞子":   ["☀", "Goji",                  "明目・睇清方向",   "Take it slowly. The road gets clearer as you go.",            "慢慢嚟，條路會愈睇愈清楚㗎。",       "blue"],
+  "蓮子":   ["○", "Lotus seed",            "靜心・唔好亂",     "Let your heart settle, and the worries will quiet down.",     "心定一定，煩惱自然靜返落嚟。",       "lilac"],
   "甘草":   ["☘", "Liquorice root",        "回甘・苦盡甘來",   "A bitter day can still end in something sweet.",              "今日雖然有啲苦，後面一定有甘㗎。",   "ochre"],
   "陳皮":   ["◉", "Aged tangerine peel",   "沉澱・越陳越靚",   "Give yourself time. Good things get better with age.",        "畀啲時間自己，好嘢慢慢嚟。",         "ochre"],
   "紅棗":   ["♥", "Red date",              "溫暖・疼惜自己",   "Save a little gentleness for yourself.",                      "記得留啲溫柔畀自己呀。",             "rose"],
   "桂圓":   ["◎", "Longan",                "圓滿・珍惜當下",   "Ordinary days are quietly complete.",                         "平凡日子，其實都好圓滿。",           "rose"],
-  "菊花":   ["✿", "Chrysanthemum",         "清明・自在",       "Loosen up and breathe easy.",                                 "鬆啲啲，自自然然咁呼吸。",           "blue"],
-  "山楂":   ["♡", "Hawthorn",              "放下・慢慢消化",   "You don't have to carry everything. Putting it down is strength too.", "唔使咩都揹住行，放低都係本事。", "sage"],
+  "菊花":   ["☀", "Chrysanthemum",         "清明・自在",       "Loosen up and breathe easy.",                                 "鬆啲啲，自自然然咁呼吸。",           "blue"],
+  "山楂":   ["◇", "Hawthorn",              "放下・慢慢消化",   "You don't have to carry everything. Putting it down is strength too.", "唔使咩都揹住行，放低都係本事。", "sage"],
   "茯苓":   ["▣", "Poria",                 "安穩・踏實",       "One step at a time is already doing well.",                   "一步一步行，已經好叻喇。",           "clay"],
   "山藥":   ["☁", "Chinese yam",           "平和・滋養",       "Look after your own pace. No need to rush.",                  "照顧好自己嘅步伐，唔使急。",         "sage"],
   "薏米":   ["◇", "Job's tears",           "整理・輕身上路",   "Tidy up your mood, then set off lightly.",                    "執好心情，再輕輕鬆鬆出發。",         "sage"],
-  "百合":   ["❀", "Lily bulb",             "平靜・柔和",       "May there be a soft, quiet place inside you.",                "願你心入面有一片軟綿綿嘅靜土。",     "lilac"],
+  "百合":   ["❋", "Lily bulb",             "平靜・柔和",       "May there be a soft, quiet place inside you.",                "願你心入面有一片軟綿綿嘅靜土。",     "lilac"],
   "黃耆":   ["☀", "Astragalus",            "活力・有力量",     "You're stronger than you think.",                             "你比自己想像中叻好多㗎！",           "rose"],
-  "黨參":   ["🌱", "Codonopsis",           "恢復・堅持",       "Recovering slowly is fine. It doesn't have to happen all at once.", "慢慢回氣都得，唔使一步到位。",   "clay"],
+  "黨參":   ["✧", "Codonopsis",           "恢復・堅持",       "Recovering slowly is fine. It doesn't have to happen all at once.", "慢慢回氣都得，唔使一步到位。",   "clay"],
   "羅漢果": ["○", "Monk fruit",            "清新・舒暢",       "Take a deep breath and give yourself more room.",             "深呼吸，畀自己多啲空間。",           "ochre"],
   "決明子": ["✧", "Cassia seed",           "明亮・睇通睇透",   "See the matter clearly, and see your own possibilities.",     "睇清件事，亦睇到自己嘅可能。",       "blue"],
   "麥冬":   ["❋", "Ophiopogon",            "滋潤・休息下",     "Rest isn't stopping. It's recharging gently.",                "休息唔係停低，係溫柔咁充電。",       "lilac"],
