@@ -1130,6 +1130,222 @@ footer {
   color: #8c7c6d !important;
 }
 .herb-message-english:empty { display: none; }
+  /* ===== 玻璃診所大樓 ===== */
+.clinic-building {
+  display: block;
+  position: relative;
+  width: 230px;
+  margin: 0 auto;
+  text-decoration: none;
+  color: #786b5e;
+  transition: transform 0.3s ease;
+}
+.clinic-building:hover { transform: translateY(-4px); }
+.clinic-building:focus-visible { outline: 2px solid #92775d; outline-offset: 6px; border-radius: 6px; }
+
+/* 屋頂 + 紅十字 */
+.cb-roof {
+  position: relative;
+  height: 16px;
+  margin: 24px -8px 0;
+  background: #b9c4c6;
+  border-radius: 6px 6px 0 0;
+  box-shadow: 0 3px 0 #a3b0b3;
+}
+.cb-cross {
+  position: absolute;
+  left: 50%; top: -22px;
+  width: 30px; height: 30px;
+  margin-left: -15px;
+  background: #fffdf8;
+  border: 2px solid #b9c4c6;
+  border-radius: 50%;
+}
+.cb-cross::before, .cb-cross::after {
+  content: "";
+  position: absolute;
+  left: 50%; top: 50%;
+  background: #c99a96;
+  border-radius: 2px;
+  transform: translate(-50%, -50%);
+}
+.cb-cross::before { width: 6px;  height: 16px; }
+.cb-cross::after  { width: 16px; height: 6px; }
+
+/* 玻璃牆 */
+.cb-glass {
+  position: relative;
+  height: 132px;
+  border: 3px solid rgba(143, 163, 171, 0.8);
+  border-top: 0;
+  background: linear-gradient(135deg,
+    rgba(255, 255, 255, 0.6),
+    rgba(214, 228, 232, 0.3) 50%,
+    rgba(255, 255, 255, 0.5));
+  box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.7), 0 10px 14px rgba(90, 75, 60, 0.1);
+  overflow: hidden;
+}
+/* 玻璃分隔線 */
+.cb-glass::before {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg,
+    transparent 33%, rgba(143, 163, 171, 0.5) 33% calc(33% + 2px),
+    transparent calc(33% + 2px) calc(67% - 2px),
+    rgba(143, 163, 171, 0.5) calc(67% - 2px) 67%, transparent 67%);
+}
+/* 反光 */
+.cb-glass::after {
+  content: "";
+  position: absolute; inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: linear-gradient(115deg,
+    transparent 20%, rgba(255, 255, 255, 0.5) 24% 30%,
+    transparent 34% 52%, rgba(255, 255, 255, 0.3) 54% 57%, transparent 60%);
+}
+
+.cb-base {
+  height: 8px;
+  margin: 0 -4px;
+  background: #b9c4c6;
+  border-radius: 0 0 4px 4px;
+  box-shadow: 0 3px 0 #a3b0b3;
+}
+
+/* 玻璃門 */
+.cb-door {
+  position: absolute;
+  left: 50%; bottom: 0;
+  width: 52px; height: 92px;
+  margin-left: -26px;
+  border: 2px solid rgba(143, 163, 171, 0.9);
+  border-bottom: 0;
+  border-radius: 26px 26px 0 0;
+  background: rgba(255, 255, 255, 0.3);
+}
+.cb-door::after {
+  content: "";
+  position: absolute;
+  right: 7px; top: 52px;
+  width: 4px; height: 4px;
+  background: #a3b0b3;
+  border-radius: 50%;
+}
+.cb-door span {
+  position: absolute;
+  left: 50%; top: 24px;
+  transform: translateX(-50%);
+  padding: 1px 5px;
+  background: #fffdf8;
+  border-radius: 2px;
+  font-size: 7px;
+  letter-spacing: 1px;
+  color: #a19487;
+}
+
+/* 包頭嘅 Mochi */
+.cb-cat { position: absolute; left: 7px; bottom: 0; width: 60px; height: 66px; z-index: 2; }
+.cb-cat-body {
+  position: absolute; left: 6px; bottom: 0;
+  width: 48px; height: 30px;
+  background: #d6be9e;
+  border-radius: 50% 50% 0 0;
+}
+.cb-cat-head {
+  position: absolute; left: 8px; top: 12px;
+  width: 44px; height: 40px;
+  background: #f1e5d3;
+  border-radius: 50% 50% 46% 46%;
+  transform-origin: 50% 90%;
+  animation: cb-tilt 5s ease-in-out infinite;
+}
+.cb-ear {
+  position: absolute; top: -9px;
+  width: 14px; height: 16px;
+  background: #e4d2b9;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.cb-ear-l { left: 3px;  transform: rotate(-12deg); }
+.cb-ear-r { right: 3px; transform: rotate(12deg); }
+
+.cb-eye { position: absolute; top: 20px; width: 5px; height: 5px; background: #302923; border-radius: 50%; }
+.cb-eye-l { left: 10px; }
+.cb-eye-r { right: 10px; }
+.cb-nose {
+  position: absolute; left: 50%; top: 27px;
+  width: 5px; height: 4px; margin-left: -2.5px;
+  background: #d99b9b; border-radius: 50%;
+}
+
+/* 頭上繃帶 */
+.cb-wrap {
+  position: absolute; left: -1px; right: -1px; top: 5px;
+  height: 8px;
+  background: repeating-linear-gradient(90deg, #fbf7ee 0 6px, #e8dfd0 6px 7px);
+  border: 1px solid #d9d0c0;
+  border-radius: 3px;
+  transform: rotate(-6deg);
+}
+.cb-wrap::after {
+  content: "";
+  position: absolute; right: -5px; top: 5px;
+  width: 6px; height: 12px;
+  background: #fbf7ee;
+  border: 1px solid #d9d0c0;
+  border-radius: 2px;
+  transform: rotate(18deg);
+}
+/* 膠布仔 */
+.cb-plaster {
+  position: absolute; right: 3px; top: 29px;
+  width: 14px; height: 6px;
+  background: #ecd0b0;
+  border: 1px solid #d8b896;
+  border-radius: 3px;
+  transform: rotate(-28deg);
+}
+
+@keyframes cb-tilt {
+  0%, 100% { transform: rotate(-4deg); }
+  50%      { transform: rotate(4deg); }
+}
+
+/* 彩虹珠鹽水架 */
+.cb-iv { position: absolute; right: 12px; bottom: 0; width: 40px; height: 84px; z-index: 2; }
+.cb-iv::before { content: ""; position: absolute; left: 19px; top: 6px; width: 2px; height: 78px; background: #9aa6a8; }
+.cb-iv::after  { content: ""; position: absolute; left: 6px; bottom: 0; width: 28px; height: 3px; background: #9aa6a8; border-radius: 2px; }
+.cb-iv-bag {
+  position: absolute; left: 8px; top: 4px;
+  width: 24px; height: 32px;
+  border: 1.5px solid #c3ccce;
+  border-radius: 5px 5px 11px 11px;
+  background:
+    radial-gradient(circle at 30% 80%, #c99a96 0 3px, transparent 3.5px),
+    radial-gradient(circle at 70% 82%, #d9c58f 0 3px, transparent 3.5px),
+    radial-gradient(circle at 50% 66%, #a9b99a 0 3px, transparent 3.5px),
+    radial-gradient(circle at 28% 52%, #9fb8bd 0 3px, transparent 3.5px),
+    radial-gradient(circle at 72% 54%, #b5a3c4 0 3px, transparent 3.5px),
+    rgba(255, 255, 255, 0.55);
+}
+
+/* 招牌 */
+.cb-sign {
+  width: fit-content;
+  margin: 12px auto 0;
+  padding: 8px 22px;
+  text-align: center;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  background: #eee4d4;
+  border: 1px solid #c5ad8e;
+  border-radius: 5px;
+  box-shadow: inset 0 0 0 2px #f7f0e5, 0 3px 0 #c5ad8e;
+}
+.cb-sign small { display: block; margin-top: 2px; font-size: 11px; color: #9b8977; }
+.clinic-building:hover .cb-sign { background: #e5d8c4; }
+
+@media (prefers-reduced-motion: reduce) { .cb-cat-head { animation: none; } }
 </style>
 </head>
 
