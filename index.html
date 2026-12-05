@@ -1447,6 +1447,30 @@ const herbName = herbNames[Math.floor(Math.random() * herbNames.length)];
     }
   });
 });
+  function playClinicBell() {
+  const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+
+  function ring(frequency, startTime) {
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    oscillator.type = "sine";
+    oscillator.frequency.value = frequency;
+
+    gain.gain.setValueAtTime(0.18, startTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.7);
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    oscillator.start(startTime);
+    oscillator.stop(startTime + 0.7);
+  }
+
+  const now = audioContext.currentTime;
+  ring(880, now);
+  ring(660, now + 0.25);
+}
 </script>
 </body>
 </html>
