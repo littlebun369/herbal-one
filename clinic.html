@@ -418,7 +418,7 @@ header p { margin: 0; color: var(--soft); font-size: 13px; }
 }
 .pak-1 { left: 12%; }
 .pak-2 { right: 12%; }
-.pak-3 { left: 40%; top: 96px; }
+.pak-3 { left: 40%; top: 126px; }
 .paper-wrap.is-slapping .pak { animation: pak-pop 0.7s ease-out forwards; }
 .paper-wrap.is-slapping .pak-1 { animation-delay: 0.35s; }
 .paper-wrap.is-slapping .pak-2 { animation-delay: 0.68s; }
@@ -546,13 +546,35 @@ footer { text-align: center; padding: 6px 20px 30px; font-size: 11px; color: var
   .cat-eye, .heart-btn.is-chosen, .bubble.is-in { animation: none; }
   .heart-btn { transition: none; }
 }
+  /* Back to Herbal One */
+.corner-link {
+  display: inline-block;
+  margin: 12px 0 0;
+  padding: 7px 15px;
+  border: 1px solid #D8CBBE;
+  border-radius: 20px;
+  background: #F4EEE5;
+  color: #76695F;
+  font-size: 12px;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.corner-link .zh {
+  margin-left: 4px;
+  color: #a19487;
+}
+
+.corner-link:hover {
+  background: #EAE1D5;
+}
 </style>
 </head>
 
 <body>
 
 <header>
-  <a href="./">← Herbal Corner</a>
+  <a class="corner-link" href="./">← Herbal One <span class="zh">涼茶鋪</span></a>
   <h1>Meow Clinic <span class="zh">Meow醫生診所</span></h1>
   <p>A little check-up for the heart. <span class="zh">幫你個心做個小檢查。</span></p>
 </header>
