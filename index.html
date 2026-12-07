@@ -1684,10 +1684,14 @@ const herbPot = document.getElementById("herbPot");
   const susuPeek = document.getElementById("susuPeek");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 let brewTimers = [];
+  let isBrewing = false;
 
 function serveHerb(herbName, drawer) {
   const data = herbData[herbName];
   if (!data) return;
+    if (isBrewing) return;
+  isBrewing = true;
+  setTimeout(() => { isBrewing = false; }, 3200);
 
   brewTimers.forEach(clearTimeout);
   brewTimers = [];
@@ -1723,6 +1727,7 @@ function serveHerb(herbName, drawer) {
     // 3. 訊息卡跳出嚟
     brewTimers.push(setTimeout(() => {
       blessingCard.classList.remove("is-waiting");
+            isBrewing = false;
     }, reduceMotion ? 0 : 350));
 
     brewTimers.push(setTimeout(() => {
