@@ -2284,37 +2284,30 @@ function shuffleRunes(items) {
 
 if (runeDrawButton && runeSlots.every(slot => slot.box && slot.message)) {
 
+  const fruits = Array.from(
+    document.querySelectorAll("#runeFruits .rune-fruit")
+  );
+
   runeDrawButton.addEventListener("click", async () => {
 
-    runeDrawButton.disabled = true;
-    runeStatus.textContent = "Your three little moments are on their way...";
+    if (runeDrawButton.disabled) return;
 
-    // Reset the previous results
+    runeDrawButton.disabled = true;
+
+    if (runeStatus) {
+      runeStatus.textContent =
+        "Your three little moments are on their way...";
+    }
+
+    // Reset previous results
     runeSlots.forEach((slot, index) => {
       slot.box.textContent = "·";
       slot.box.title = "";
-      const runeFruit = fruits.find(
-  item => item.dataset.rune === rune.name
-);
+      slot.box.className = "rune-resting-place";
 
-slot.box.className = "rune-resting-place";
-
-if (runeFruit) {
-  const colour = ["earth", "sage", "rose", "lavender", "honey", "mist"]
-    .find(name => runeFruit.classList.contains(name));
-
-  if (colour) {
-    slot.box.classList.add(colour);
-  }
-}
       slot.message.textContent =
         index === 2 ? "A moment to try." : "";
-      slot.box.classList.remove("is-landing");
     });
-
-    const fruits = Array.from(
-      document.querySelectorAll("#runeFruits .rune-fruit")
-    );
 
     // Reset all tree fruits
     fruits.forEach(fruit => {
@@ -2329,6 +2322,7 @@ if (runeFruit) {
 
       const rune = chosenRunes[i];
 
+      // Find the matching fruit
       const fruit = fruits.find(
         item => item.dataset.rune === rune.name
       );
@@ -2342,19 +2336,44 @@ if (runeFruit) {
 
       const slot = runeSlots[i];
 
+      // Display rune symbol and name
       slot.box.textContent = rune.symbol;
       slot.box.title = rune.name;
+
+      // Apply the original fruit colour
+      slot.box.className = "rune-resting-place";
+
+      if (fruit) {
+        const colours = [
+          "earth",
+          "sage",
+          "rose",
+          "lavender",
+          "honey",
+          "mist"
+        ];
+
+        const colour = colours.find(name =>
+          fruit.classList.contains(name)
+        );
+
+        if (colour) {
+          slot.box.classList.add(colour);
+        }
+      }
+
+      // Display encouragement
       slot.message.textContent =
         rune.name + " — " + rune.message;
 
-      slot.box.classList.remove("is-landing");
+      // Landing animation
       void slot.box.offsetWidth;
       slot.box.classList.add("is-landing");
 
       await runeWait(650);
     }
 
-    // Restore the fruits for another draw
+    // Restore fruits for another draw
     await runeWait(350);
 
     fruits.forEach(fruit => {
@@ -2362,10 +2381,15 @@ if (runeFruit) {
       fruit.disabled = false;
     });
 
-    runeStatus.textContent = "Three little reminders for your day.";
+    if (runeStatus) {
+      runeStatus.textContent =
+        "Three little reminders for your day.";
+    }
+
     runeDrawButton.disabled = false;
   });
 }
+
 
 </script>
 </body>
