@@ -2144,6 +2144,44 @@ const herbName = herbNames[Math.floor(Math.random() * herbNames.length)];
   ring(880, now);
   ring(660, now + 0.25);
 }
+  
+/* ===== OPEN / CLOSE RUNE TREE ===== */
+
+const runeOverlay = document.getElementById("runeOverlay");
+const openRuneTree = document.getElementById("openRuneTree");
+const closeRuneTree = document.getElementById("closeRuneTree");
+
+if (runeOverlay && openRuneTree && closeRuneTree) {
+
+  openRuneTree.addEventListener("click", () => {
+    runeOverlay.hidden = false;
+    document.body.classList.add("rune-panel-open");
+    closeRuneTree.focus();
+  });
+
+  closeRuneTree.addEventListener("click", () => {
+    runeOverlay.hidden = true;
+    document.body.classList.remove("rune-panel-open");
+    openRuneTree.focus();
+  });
+
+  runeOverlay.addEventListener("click", (event) => {
+    if (event.target === runeOverlay) {
+      runeOverlay.hidden = true;
+      document.body.classList.remove("rune-panel-open");
+      openRuneTree.focus();
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !runeOverlay.hidden) {
+      runeOverlay.hidden = true;
+      document.body.classList.remove("rune-panel-open");
+      openRuneTree.focus();
+    }
+  });
+}
+
 </script>
 </body>
 </html>
