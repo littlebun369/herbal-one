@@ -1783,76 +1783,109 @@ footer {
 
     <div class="work-area">
 
-<div class="scale rune-tree-game" id="runeTreeGame">
+<div class="scale">
 
-  <div class="rune-tree-title">
-    <span>Rune Tree</span>
-    <small>Draw three little signs of encouragement</small>
-  </div>
+  <button type="button" class="scale-door" id="openRuneTree"
+          aria-label="Open Rune Tree">
 
-  <div class="rune-tree">
-    <div class="rune-branches"></div>
-    <div class="rune-fruits" id="runeFruits">
-      <button class="rune-fruit earth" data-rune="Fehu" aria-label="Fehu">ᚠ</button>
-      <button class="rune-fruit earth" data-rune="Uruz" aria-label="Uruz">ᚢ</button>
-      <button class="rune-fruit earth" data-rune="Thurisaz" aria-label="Thurisaz">ᚦ</button>
-      <button class="rune-fruit earth" data-rune="Othala" aria-label="Othala">ᛟ</button>
-
-      <button class="rune-fruit sage" data-rune="Berkano" aria-label="Berkano">ᛒ</button>
-      <button class="rune-fruit sage" data-rune="Jera" aria-label="Jera">ᛃ</button>
-      <button class="rune-fruit sage" data-rune="Ingwaz" aria-label="Ingwaz">ᛜ</button>
-      <button class="rune-fruit sage" data-rune="Eihwaz" aria-label="Eihwaz">ᛇ</button>
-
-      <button class="rune-fruit rose" data-rune="Gebo" aria-label="Gebo">ᚷ</button>
-      <button class="rune-fruit rose" data-rune="Wunjo" aria-label="Wunjo">ᚹ</button>
-      <button class="rune-fruit rose" data-rune="Mannaz" aria-label="Mannaz">ᛗ</button>
-      <button class="rune-fruit rose" data-rune="Perthro" aria-label="Perthro">ᛈ</button>
-
-      <button class="rune-fruit lavender" data-rune="Ansuz" aria-label="Ansuz">ᚨ</button>
-      <button class="rune-fruit lavender" data-rune="Tiwaz" aria-label="Tiwaz">ᛏ</button>
-      <button class="rune-fruit lavender" data-rune="Algiz" aria-label="Algiz">ᛉ</button>
-      <button class="rune-fruit lavender" data-rune="Sowilo" aria-label="Sowilo">ᛊ</button>
-
-      <button class="rune-fruit honey" data-rune="Kenaz" aria-label="Kenaz">ᚲ</button>
-      <button class="rune-fruit honey" data-rune="Dagaz" aria-label="Dagaz">ᛞ</button>
-      <button class="rune-fruit honey" data-rune="Raidho" aria-label="Raidho">ᚱ</button>
-      <button class="rune-fruit honey" data-rune="Ehwaz" aria-label="Ehwaz">ᛖ</button>
-
-      <button class="rune-fruit mist" data-rune="Hagalaz" aria-label="Hagalaz">ᚺ</button>
-      <button class="rune-fruit mist" data-rune="Nauthiz" aria-label="Nauthiz">ᚾ</button>
-      <button class="rune-fruit mist" data-rune="Isa" aria-label="Isa">ᛁ</button>
-      <button class="rune-fruit mist" data-rune="Laguz" aria-label="Laguz">ᛚ</button>
+    <div class="scale-beam"></div>
+    <div class="scale-support"></div>
+    <div class="scale-strings">
+      <span></span>
+      <span></span>
     </div>
-  </div>
+    <div class="scale-pan"></div>
+    <div class="scale-base"></div>
 
-  <button type="button" id="drawRunes" class="rune-draw-button">
-    Draw three runes
+    <span class="scale-label">A little balance</span>
   </button>
 
-  <div class="rune-results">
-    <div class="rune-result">
-      <small>Before</small>
-      <div class="rune-resting-place" id="runeBefore">·</div>
-      <p id="runeBeforeMessage">A moment to reflect.</p>
-    </div>
+</div>
 
-    <div class="rune-result">
-      <small>Today</small>
-      <div class="rune-resting-place" id="runeToday">·</div>
-      <p id="runeTodayMessage">A moment to notice.</p>
-    </div>
+<!-- RUNE TREE HIDDEN PANEL -->
+<div class="rune-overlay" id="runeOverlay" hidden>
 
-    <div class="rune-result">
-      <small>Next</small>
-      <div class="rune-resting-place" id="runeNext">·</div>
-      <p id="runeNextMessage">Perhaps try something new, one small step at a time.</p>
+  <div class="rune-panel" role="dialog"
+       aria-modal="true" aria-label="Rune Tree">
+
+    <button type="button" class="rune-close"
+            id="closeRuneTree" aria-label="Close">
+      ×
+    </button>
+
+    <div class="scale rune-tree-game" id="runeTreeGame">
+
+      <div class="rune-tree-title">
+        <span>Rune Tree</span>
+        <small>Draw three little signs of encouragement</small>
+      </div>
+
+      <div class="rune-tree">
+        <div class="rune-branches"></div>
+
+        <div class="rune-fruits" id="runeFruits">
+          <button class="rune-fruit earth" data-rune="Fehu">ᚠ</button>
+          <button class="rune-fruit earth" data-rune="Uruz">ᚢ</button>
+          <button class="rune-fruit earth" data-rune="Thurisaz">ᚦ</button>
+          <button class="rune-fruit earth" data-rune="Othala">ᛟ</button>
+
+          <button class="rune-fruit sage" data-rune="Berkano">ᛒ</button>
+          <button class="rune-fruit sage" data-rune="Jera">ᛃ</button>
+          <button class="rune-fruit sage" data-rune="Ingwaz">ᛜ</button>
+          <button class="rune-fruit sage" data-rune="Eihwaz">ᛇ</button>
+
+          <button class="rune-fruit rose" data-rune="Gebo">ᚷ</button>
+          <button class="rune-fruit rose" data-rune="Wunjo">ᚹ</button>
+          <button class="rune-fruit rose" data-rune="Mannaz">ᛗ</button>
+          <button class="rune-fruit rose" data-rune="Perthro">ᛈ</button>
+
+          <button class="rune-fruit lavender" data-rune="Ansuz">ᚨ</button>
+          <button class="rune-fruit lavender" data-rune="Tiwaz">ᛏ</button>
+          <button class="rune-fruit lavender" data-rune="Algiz">ᛉ</button>
+          <button class="rune-fruit lavender" data-rune="Sowilo">ᛊ</button>
+
+          <button class="rune-fruit honey" data-rune="Kenaz">ᚲ</button>
+          <button class="rune-fruit honey" data-rune="Dagaz">ᛞ</button>
+          <button class="rune-fruit honey" data-rune="Raidho">ᚱ</button>
+          <button class="rune-fruit honey" data-rune="Ehwaz">ᛖ</button>
+
+          <button class="rune-fruit mist" data-rune="Hagalaz">ᚺ</button>
+          <button class="rune-fruit mist" data-rune="Nauthiz">ᚾ</button>
+          <button class="rune-fruit mist" data-rune="Isa">ᛁ</button>
+          <button class="rune-fruit mist" data-rune="Laguz">ᛚ</button>
+        </div>
+      </div>
+
+      <button type="button" id="drawRunes" class="rune-draw-button">
+        Draw three runes
+      </button>
+
+      <div class="rune-results">
+        <div class="rune-result">
+          <small>Before</small>
+          <div class="rune-resting-place" id="runeBefore">·</div>
+          <p id="runeBeforeMessage">A moment to reflect.</p>
+        </div>
+
+        <div class="rune-result">
+          <small>Today</small>
+          <div class="rune-resting-place" id="runeToday">·</div>
+          <p id="runeTodayMessage">A moment to notice.</p>
+        </div>
+
+        <div class="rune-result">
+          <small>Next</small>
+          <div class="rune-resting-place" id="runeNext">·</div>
+          <p id="runeNextMessage">Perhaps try something new, one small step at a time.</p>
+        </div>
+      </div>
+
+      <p id="runeStatus" class="rune-status" aria-live="polite">
+        Choose a little moment for yourself.
+      </p>
+
     </div>
   </div>
-
-  <p id="runeStatus" class="rune-status" aria-live="polite">
-    Choose a little moment for yourself.
-  </p>
-
 </div>
 
       
