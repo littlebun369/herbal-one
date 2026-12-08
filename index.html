@@ -2310,7 +2310,15 @@ function shuffleRunes(items) {
   return shuffled;
 }
 
-if (runeDrawButton && runeSlots.every(slot => slot.box && slot.message)) {
+
+/* ===== SINGLE RUNE DRAWING ===== */
+
+if (
+  runeDrawButton &&
+  runeSymbol &&
+  runeName &&
+  runeMessage
+) {
 
   const fruits = Array.from(
     document.querySelectorAll("#runeFruits .rune-fruit")
@@ -2322,101 +2330,83 @@ if (runeDrawButton && runeSlots.every(slot => slot.box && slot.message)) {
 
     runeDrawButton.disabled = true;
 
-    if (runeStatus) {
-      runeStatus.textContent =
-        "Your three little moments are on their way...";
-    }
+    runeStatus.textContent =
+      "A little reminder is on its way...";
 
-    // Reset previous results
-    runeSlots.forEach((slot, index) => {
-      slot.box.textContent = "·";
-      slot.box.title = "";
-      slot.box.className = "rune-resting-place";
+    // Reset previous result
+    runeSymbol.textContent = "·";
+    runeSymbol.className = "rune-resting-place";
+    runeName.textContent = "A little reminder";
+    runeMessage.textContent = "";
 
-      slot.message.textContent =
-        index === 2 ? "A moment to try." : "";
-    });
-
-    // Reset all tree fruits
+    // Reset tree fruits
     fruits.forEach(fruit => {
       fruit.classList.remove("is-picked");
       fruit.disabled = false;
     });
 
-    // Draw three different runes
-    const chosenRunes = shuffleRunes(runeLibrary).slice(0, 3);
+    // Draw one rune
+    const rune = runeLibrary[
+      Math.floor(Math.random() * runeLibrary.length)
+    ];
 
-    for (let i = 0; i < chosenRunes.length; i++) {
+    const fruit = fruits.find(
+      item => item.dataset.rune === rune.name
+    );
 
-      const rune = chosenRunes[i];
+    if (fruit) {
+      fruit.classList.add("is-picked");
+      fruit.disabled = true;
+    }
 
-      // Find the matching fruit
-      const fruit = fruits.find(
-        item => item.dataset.rune === rune.name
+    await runeWait(650);
+
+    // Show the rune
+    runeSymbol.textContent = rune.symbol;
+    runeName.textContent = rune.name;
+    runeMessage.textContent = rune.message;
+
+    // Apply its original tree colour
+    runeSymbol.className = "rune-resting-place";
+
+    if (fruit) {
+      const colours = [
+        "earth",
+        "sage",
+        "rose",
+        "lavender",
+        "honey",
+        "mist"
+      ];
+
+      const colour = colours.find(name =>
+        fruit.classList.contains(name)
       );
 
-      if (fruit) {
-        fruit.classList.add("is-picked");
-        fruit.disabled = true;
+      if (colour) {
+        runeSymbol.classList.add(colour);
       }
-
-      await runeWait(500);
-
-      const slot = runeSlots[i];
-
-      // Display rune symbol and name
-      slot.box.textContent = rune.symbol;
-      slot.box.title = rune.name;
-
-      // Apply the original fruit colour
-      slot.box.className = "rune-resting-place";
-
-      if (fruit) {
-        const colours = [
-          "earth",
-          "sage",
-          "rose",
-          "lavender",
-          "honey",
-          "mist"
-        ];
-
-        const colour = colours.find(name =>
-          fruit.classList.contains(name)
-        );
-
-        if (colour) {
-          slot.box.classList.add(colour);
-        }
-      }
-
-      // Display encouragement
-      slot.message.textContent =
-        rune.name + " — " + rune.message;
-
-      // Landing animation
-      void slot.box.offsetWidth;
-      slot.box.classList.add("is-landing");
-
-      await runeWait(650);
     }
 
-    // Restore fruits for another draw
-    await runeWait(350);
+    // Landing animation
+    void runeSymbol.offsetWidth;
+    runeSymbol.classList.add("is-landing");
 
+    await runeWait(900);
+
+    // Restore tree fruits
     fruits.forEach(fruit => {
       fruit.classList.remove("is-picked");
       fruit.disabled = false;
     });
 
-    if (runeStatus) {
-      runeStatus.textContent =
-        "Three little reminders for your day.";
-    }
+    runeStatus.textContent =
+      "One little reminder for your day.";
 
     runeDrawButton.disabled = false;
   });
 }
+
 
 
 </script>
