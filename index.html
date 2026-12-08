@@ -1653,6 +1653,33 @@ body.rune-panel-open {
   }
 }
 
+/* ===== RUNE DRAW ANIMATION ===== */
+
+.rune-fruit.is-picked {
+  animation: runeFruitLift .55s ease forwards;
+  pointer-events: none;
+}
+
+@keyframes runeFruitLift {
+  0% { transform: scale(1); opacity: .9; }
+  45% { transform: scale(1.25) translateY(-10px); opacity: 1; }
+  100% { transform: scale(.25) translateY(35px); opacity: 0; }
+}
+
+.rune-resting-place.is-landing {
+  animation: runeLanding .65s ease;
+}
+
+@keyframes runeLanding {
+  0% { transform: translateY(-35px) scale(.65); opacity: .2; }
+  65% { transform: translateY(4px) scale(1.12); opacity: 1; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.rune-fruit:disabled {
+  cursor: default;
+}
+
 </style>
 </head>
 
@@ -2179,6 +2206,141 @@ if (runeOverlay && openRuneTree && closeRuneTree) {
       document.body.classList.remove("rune-panel-open");
       openRuneTree.focus();
     }
+  });
+}
+
+/* ===== RUNE TREE DRAWING ===== */
+
+const runeDrawButton = document.getElementById("drawRunes");
+const runeStatus = document.getElementById("runeStatus");
+
+const runeSlots = [
+  {
+    box: document.getElementById("runeBefore"),
+    message: document.getElementById("runeBeforeMessage")
+  },
+  {
+    box: document.getElementById("runeToday"),
+    message: document.getElementById("runeTodayMessage")
+  },
+  {
+    box: document.getElementById("runeNext"),
+    message: document.getElementById("runeNextMessage")
+  }
+];
+
+const runeLibrary = [
+  { name:"Fehu", symbol:"ᚠ", message:"You already have something valuable to begin with." },
+  { name:"Uruz", symbol:"ᚢ", message:"Give yourself room to grow stronger." },
+  { name:"Thurisaz", symbol:"ᚦ", message:"A pause can help you find a better way forward." },
+  { name:"Ansuz", symbol:"ᚨ", message:"A small conversation may bring a fresh idea." },
+  { name:"Raidho", symbol:"ᚱ", message:"Your own pace is still progress." },
+  { name:"Kenaz", symbol:"ᚲ", message:"Let a little curiosity light the way." },
+  { name:"Gebo", symbol:"ᚷ", message:"There is warmth in giving and receiving." },
+  { name:"Wunjo", symbol:"ᚹ", message:"Make room for a little joy today." },
+
+  { name:"Hagalaz", symbol:"ᚺ", message:"Not everything needs to go according to plan." },
+  { name:"Nauthiz", symbol:"ᚾ", message:"Start with what you need most." },
+  { name:"Isa", symbol:"ᛁ", message:"It is okay to be still for a while." },
+  { name:"Jera", symbol:"ᛃ", message:"Good things can take time to grow." },
+  { name:"Eihwaz", symbol:"ᛇ", message:"Stay steady through the little changes." },
+  { name:"Perthro", symbol:"ᛈ", message:"Leave a little room for the unexpected." },
+  { name:"Algiz", symbol:"ᛉ", message:"Remember to make space for yourself." },
+  { name:"Sowilo", symbol:"ᛊ", message:"Let your own light shine in its own way." },
+
+  { name:"Tiwaz", symbol:"ᛏ", message:"Take one step towards what matters to you." },
+  { name:"Berkano", symbol:"ᛒ", message:"Give something new a gentle chance to grow." },
+  { name:"Ehwaz", symbol:"ᛖ", message:"Small steps can take you somewhere new." },
+  { name:"Mannaz", symbol:"ᛗ", message:"You do not have to do everything alone." },
+  { name:"Laguz", symbol:"ᛚ", message:"Allow yourself to flow with the moment." },
+  { name:"Ingwaz", symbol:"ᛜ", message:"Something good can begin quietly." },
+  { name:"Dagaz", symbol:"ᛞ", message:"A fresh perspective can open a new door." },
+  { name:"Othala", symbol:"ᛟ", message:"Carry what is meaningful and make room for more." }
+];
+
+function runeWait(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+function shuffleRunes(items) {
+  const shuffled = [...items];
+
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+
+  return shuffled;
+}
+
+if (runeDrawButton && runeSlots.every(slot => slot.box && slot.message)) {
+
+  runeDrawButton.addEventListener("click", async () => {
+
+    runeDrawButton.disabled = true;
+    runeStatus.textContent = "Your three little moments are on their way...";
+
+    // Reset the previous results
+    runeSlots.forEach((slot, index) => {
+      slot.box.textContent = "·";
+      slot.box.title = "";
+      slot.message.textContent =
+        index === 2 ? "A moment to try." : "";
+      slot.box.classList.remove("is-landing");
+    });
+
+    const fruits = Array.from(
+      document.querySelectorAll("#runeFruits .rune-fruit")
+    );
+
+    // Reset all tree fruits
+    fruits.forEach(fruit => {
+      fruit.classList.remove("is-picked");
+      fruit.disabled = false;
+    });
+
+    // Draw three different runes
+    const chosenRunes = shuffleRunes(runeLibrary).slice(0, 3);
+
+    for (let i = 0; i < chosenRunes.length; i++) {
+
+      const rune = chosenRunes[i];
+
+      const fruit = fruits.find(
+        item => item.dataset.rune === rune.name
+      );
+
+      if (fruit) {
+        fruit.classList.add("is-picked");
+        fruit.disabled = true;
+      }
+
+      await runeWait(500);
+
+      const slot = runeSlots[i];
+
+      slot.box.textContent = rune.symbol;
+      slot.box.title = rune.name;
+      slot.message.textContent =
+        rune.name + " — " + rune.message;
+
+      slot.box.classList.remove("is-landing");
+      void slot.box.offsetWidth;
+      slot.box.classList.add("is-landing");
+
+      await runeWait(650);
+    }
+
+    // Restore the fruits for another draw
+    await runeWait(350);
+
+    fruits.forEach(fruit => {
+      fruit.classList.remove("is-picked");
+      fruit.disabled = false;
+    });
+
+    runeStatus.textContent = "Three little reminders for your day.";
+    runeDrawButton.disabled = false;
   });
 }
 
