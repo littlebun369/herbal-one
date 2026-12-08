@@ -2293,6 +2293,20 @@ if (runeDrawButton && runeSlots.every(slot => slot.box && slot.message)) {
     runeSlots.forEach((slot, index) => {
       slot.box.textContent = "·";
       slot.box.title = "";
+      const runeFruit = fruits.find(
+  item => item.dataset.rune === rune.name
+);
+
+slot.box.className = "rune-resting-place";
+
+if (runeFruit) {
+  const colour = ["earth", "sage", "rose", "lavender", "honey", "mist"]
+    .find(name => runeFruit.classList.contains(name));
+
+  if (colour) {
+    slot.box.classList.add(colour);
+  }
+}
       slot.message.textContent =
         index === 2 ? "A moment to try." : "";
       slot.box.classList.remove("is-landing");
