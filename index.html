@@ -2262,20 +2262,9 @@ if (runeOverlay && openRuneTree && closeRuneTree) {
 const runeDrawButton = document.getElementById("drawRunes");
 const runeStatus = document.getElementById("runeStatus");
 
-const runeSlots = [
-  {
-    box: document.getElementById("runeBefore"),
-    message: document.getElementById("runeBeforeMessage")
-  },
-  {
-    box: document.getElementById("runeToday"),
-    message: document.getElementById("runeTodayMessage")
-  },
-  {
-    box: document.getElementById("runeNext"),
-    message: document.getElementById("runeNextMessage")
-  }
-];
+  const runeSymbol = document.getElementById("runeSymbol");
+const runeName = document.getElementById("runeName");
+const runeMessage = document.getElementById("runeMessage");
 
 const runeLibrary = [
   { name:"Fehu", symbol:"ᚠ", message:"You already have something valuable to begin with." },
