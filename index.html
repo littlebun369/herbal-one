@@ -1508,18 +1508,20 @@ footer {
   cursor: wait;
 }
 
+/* ===== RUNE RESULT DISPLAY ===== */
+
 .rune-results {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 7px;
+  gap: 9px;
   align-items: start;
 }
 
 .rune-result {
   min-width: 0;
-  padding: 8px 3px;
-  border-radius: 14px;
-  background: rgba(255,255,255,.42);
+  padding: 10px 5px;
+  border-radius: 16px;
+  background: rgba(255,255,255,.38);
   border: 1px solid rgba(180,160,135,.25);
 }
 
@@ -1527,22 +1529,24 @@ footer {
   display: block;
   color: #927d69;
   font-size: 11px;
-  margin-bottom: 7px;
+  margin-bottom: 10px;
 }
 
 .rune-resting-place {
-  width: 48px;
-  height: 48px;
-  margin: 0 auto 8px;
-  border-radius: 50%;
-  border: 2px solid #c5aa87;
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 9px;
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,.8);
   background: #eee7dc;
   display: grid;
   place-items: center;
   font-family: serif;
-  font-size: 27px;
-  color: #786b5e;
-  box-shadow: 0 3px 7px rgba(80,65,50,.1);
+  font-size: 30px;
+  color: #62594f;
+  box-shadow:
+    inset 2px 2px 6px rgba(255,255,255,.7),
+    0 3px 8px rgba(80,65,50,.12);
 }
 
 .rune-result p {
@@ -1553,23 +1557,28 @@ footer {
   margin: 0;
 }
 
-.rune-status {
-  color: #a19487;
-  font-size: 11px;
-  margin: 12px 0 0;
-  line-height: 1.5;
+.rune-resting-place.is-landing {
+  animation: runeLanding .65s ease;
 }
+
+/* Each result keeps its own rune colour */
+
+.rune-resting-place.earth { background: #D8C9B9; }
+.rune-resting-place.sage { background: #C9D3C3; }
+.rune-resting-place.rose { background: #E5CECA; }
+.rune-resting-place.lavender { background: #D3CDE0; }
+.rune-resting-place.honey { background: #E8DDBB; }
+.rune-resting-place.mist { background: #C9D5D8; }
 
 @media (max-width: 380px) {
-  .rune-tree-game {
-    padding-left: 4px;
-    padding-right: 4px;
-  }
-
-  .rune-result p {
-    font-size: 9px;
+  .rune-result p { font-size: 9px; }
+  .rune-resting-place {
+    width: 46px;
+    height: 46px;
+    font-size: 26px;
   }
 }
+
 
 /* ===== RUNE TREE DOOR ===== */
 
