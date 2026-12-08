@@ -1380,6 +1380,197 @@ footer {
   font-size: 12px;
   letter-spacing: 0.5px;
 }
+  
+/* ===== RUNE TREE ===== */
+
+.rune-tree-game {
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto;
+  padding: 18px 10px;
+  text-align: center;
+  position: relative;
+}
+
+.rune-tree-title {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: #786b5e;
+  margin-bottom: 14px;
+}
+
+.rune-tree-title span {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.rune-tree-title small {
+  font-size: 11px;
+  color: #a19487;
+}
+
+.rune-tree {
+  position: relative;
+  width: 100%;
+  max-width: 260px;
+  height: 190px;
+  margin: 0 auto 12px;
+  border-radius: 48% 48% 35% 35%;
+  background:
+    radial-gradient(ellipse at 50% 65%, #d9d3c4 0%, #e8e1d4 48%, transparent 72%);
+}
+
+.rune-branches {
+  position: absolute;
+  width: 9px;
+  height: 125px;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  border-radius: 10px;
+  background: linear-gradient(90deg, #927d69, #b69b7e, #927d69);
+}
+
+.rune-branches::before,
+.rune-branches::after {
+  content: "";
+  position: absolute;
+  width: 95px;
+  height: 75px;
+  bottom: 42px;
+  border-top: 5px solid #a68d73;
+  border-radius: 50%;
+}
+
+.rune-branches::before {
+  right: 0;
+  transform: rotate(-28deg);
+}
+
+.rune-branches::after {
+  left: 0;
+  transform: rotate(28deg);
+}
+
+.rune-fruits {
+  position: absolute;
+  inset: 8px 5px 20px;
+}
+
+.rune-fruit {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(255,255,255,.75);
+  border-radius: 50%;
+  color: #62594f;
+  font-family: serif;
+  font-size: 21px;
+  display: grid;
+  place-items: center;
+  box-shadow:
+    inset 2px 2px 5px rgba(255,255,255,.75),
+    0 3px 7px rgba(80,65,50,.16);
+  cursor: default;
+  opacity: .9;
+}
+
+.rune-fruit:nth-child(6n + 1) { left: 12%; top: 24%; }
+.rune-fruit:nth-child(6n + 2) { left: 35%; top: 5%; }
+.rune-fruit:nth-child(6n + 3) { left: 59%; top: 14%; }
+.rune-fruit:nth-child(6n + 4) { left: 78%; top: 31%; }
+.rune-fruit:nth-child(6n + 5) { left: 24%; top: 52%; }
+.rune-fruit:nth-child(6n + 6) { left: 65%; top: 55%; }
+
+.rune-fruit.earth { background: #D8C9B9; }
+.rune-fruit.sage { background: #C9D3C3; }
+.rune-fruit.rose { background: #E5CECA; }
+.rune-fruit.lavender { background: #D3CDE0; }
+.rune-fruit.honey { background: #E8DDBB; }
+.rune-fruit.mist { background: #C9D5D8; }
+
+.rune-draw-button {
+  border: 1px solid #b7a28b;
+  background: #e8dfd2;
+  color: #786b5e;
+  border-radius: 22px;
+  padding: 10px 22px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  margin: 5px auto 18px;
+}
+
+.rune-draw-button:disabled {
+  opacity: .55;
+  cursor: wait;
+}
+
+.rune-results {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  align-items: start;
+}
+
+.rune-result {
+  min-width: 0;
+  padding: 8px 3px;
+  border-radius: 14px;
+  background: rgba(255,255,255,.42);
+  border: 1px solid rgba(180,160,135,.25);
+}
+
+.rune-result small {
+  display: block;
+  color: #927d69;
+  font-size: 11px;
+  margin-bottom: 7px;
+}
+
+.rune-resting-place {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 8px;
+  border-radius: 50%;
+  border: 2px solid #c5aa87;
+  background: #eee7dc;
+  display: grid;
+  place-items: center;
+  font-family: serif;
+  font-size: 27px;
+  color: #786b5e;
+  box-shadow: 0 3px 7px rgba(80,65,50,.1);
+}
+
+.rune-result p {
+  color: #786b5e;
+  font-size: 10px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+
+.rune-status {
+  color: #a19487;
+  font-size: 11px;
+  margin: 12px 0 0;
+  line-height: 1.5;
+}
+
+@media (max-width: 380px) {
+  .rune-tree-game {
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+
+  .rune-result p {
+    font-size: 9px;
+  }
+}
+
 </style>
 </head>
 
