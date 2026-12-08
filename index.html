@@ -1688,7 +1688,56 @@ body.rune-panel-open {
 .rune-fruit:disabled {
   cursor: default;
 }
+/* ===== SINGLE RUNE RESULT ===== */
 
+.rune-results {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin: 20px auto 10px;
+}
+
+.rune-result {
+  width: 100%;
+  max-width: 280px;
+  text-align: center;
+}
+
+.rune-resting-place {
+  margin: 0 auto 12px;
+  width: 76px;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 38px;
+  color: #796b60;
+  background: #eee8df;
+  border: 2px solid rgba(255,255,255,.7);
+  box-shadow: 0 4px 12px rgba(80,65,50,.10);
+}
+
+.rune-result h3 {
+  font-size: 15px;
+  font-weight: 600;
+  color: #927d69;
+  margin: 8px 0;
+}
+
+.rune-result p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #786f66;
+  margin: 8px auto;
+}
+
+.rune-resting-place.earth { background:#D8C9B9; }
+.rune-resting-place.sage { background:#C9D3C3; }
+.rune-resting-place.rose { background:#E5CECA; }
+.rune-resting-place.lavender { background:#D3CDE0; }
+.rune-resting-place.honey { background:#E8DDBB; }
+.rune-resting-place.mist { background:#C9D5D8; }
 </style>
 </head>
 
