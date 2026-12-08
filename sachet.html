@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sachet Workshop 香包工房 — Little Shop</title>
+<style>
+:root{--cream:#f5f0e7;--brown:#786b5e;--soft:#a19487}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--brown);font-family:Georgia,"Noto Serif TC",serif;line-height:1.6}
+.zh{font-family:"PingFang HK","Noto Sans TC","Microsoft JhengHei",sans-serif}
+.top{max-width:560px;margin:0 auto;padding:16px 16px 0}
+.back{display:inline-block;padding:7px 15px;border:1px solid #d8cbbe;border-radius:20px;background:#f4eee5;color:#76695f;font-size:12px;text-decoration:none}
+header{text-align:center;padding:12px 15px 4px}
+h1{margin:4px 0 2px;font-size:30px;font-weight:normal;letter-spacing:2px}
+#hint{margin:6px 0 0;min-height:44px;font-size:13px;color:var(--soft)}#hint span{display:block}
+.bench{max-width:520px;margin:8px auto 10px;padding:0 14px}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px;background:repeating-linear-gradient(90deg,#bf9f7e 0 14px,#b89877 14px 16px);border:6px solid #8f7157;border-radius:10px;box-shadow:0 5px 0 #7a5f48}
+.cell{padding:4px 2px 6px;background:#a68767;border:0;border-radius:6px;box-shadow:inset 0 3px 6px rgba(70,50,30,.35);color:#fff8ec;font:inherit;font-size:11px;line-height:1.3;cursor:pointer;transition:transform .12s}
+.cell:active{transform:scale(.95)}.cell svg{display:block;width:100%;height:auto}.cell .zh{display:block;color:#f0e0c8;font-size:11px}
+.cell:disabled{opacity:.5;cursor:default}
+.cell:focus-visible,.btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.work{margin-top:14px;padding:6px 4px 0;background:#ebe3d6;border-radius:18px;cursor:pointer}
+.work svg{display:block;width:100%;height:auto;overflow:visible}
+#pestle{opacity:0;transform-box:fill-box;transform-origin:50% 100%;transition:opacity .4s}
+.s2 #pestle{opacity:1}
+.press #pestle{animation:press .4s ease-in-out}
+@keyframes press{0%,100%{transform:translateY(0) rotate(0)}45%{transform:translateY(30px) rotate(-6deg)}}
+#spoon{transform-box:fill-box}
+.scoop #spoon{animation:scoop 1.2s ease-in-out}
+@keyframes scoop{0%{transform:translate(0,0)}25%{transform:translate(8px,-22px)}60%{transform:translate(170px,-30px) rotate(25deg)}80%{transform:translate(170px,-16px) rotate(70deg)}100%{transform:translate(0,0)}}
+#rib,#bow{opacity:0;transition:opacity .6s}.s4 #rib,.s4 #bow{opacity:1}
+.bar{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:14px}
+#count{font-size:12px;color:var(--soft)}
+.btn{padding:10px 24px;background:#fffdf8;color:var(--brown);border:1px solid #c9b79f;border-radius:22px;font:inherit;font-size:14px;box-shadow:0 3px 0 #d6c6b1;cursor:pointer}
+.btn:hover:not(:disabled){background:#f3eadc}.btn:disabled{opacity:.5;cursor:default}.btn .zh{margin-left:4px;color:var(--soft)}
+.tag{margin:16px auto 0;max-width:300px;padding:16px 18px;background:#fffaf2;border:1px solid #dfd2bd;border-radius:6px 6px 14px 14px;text-align:center;box-shadow:0 5px 12px rgba(120,107,94,.12);animation:pop .6s cubic-bezier(.3,1.4,.5,1)}
+.tag[hidden]{display:none}.tag p{margin:4px 0;font-size:14px}.tag .zh{color:var(--soft)}.tag .mix{font-size:12px}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.9)}}
+.note{max-width:480px;margin:10px auto 30px;padding:0 16px;text-align:center;font-size:11px;color:var(--soft)}.note span{display:block}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top"><a class="back" href="./">← Herbal Corner <span class="zh">涼茶鋪</span></a></div>
+<header>
+  <h1>Sachet Workshop <span class="zh">香包工房</span></h1>
+  <p id="hint" role="status" aria-live="polite"></p>
+</header>
+
+<main class="bench" id="bench">
+  <div class="board" id="board"></div>
+
+  <div class="work" id="work" aria-label="Mortar and sachet 石臼同香包">
+    <svg viewBox="0 -40 400 200" aria-hidden="true">
+      <defs><clipPath id="pc"><path d="M258 40Q252 128 276 138H324Q348 128 342 40Z"/></clipPath>
+      <linearGradient id="wd" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d8bd96"/><stop offset="1" stop-color="#b8976c"/></linearGradient></defs>
+      <!-- 石凹 -->
+      <ellipse cx="110" cy="136" rx="82" ry="11" fill="rgba(80,60,40,.18)"/>
+      <path d="M28 62Q34 130 110 134Q186 130 192 62Z" fill="#aaa69e" stroke="#8c8880" stroke-width="3"/>
+      <ellipse cx="110" cy="62" rx="82" ry="21" fill="#c2beb5" stroke="#8c8880" stroke-width="3"/>
+      <ellipse cx="110" cy="66" rx="68" ry="14" fill="#7f7b74"/>
+      <g id="bits"></g><ellipse id="pow" cx="110" cy="68" rx="0" ry="0" fill="#d8c9b8"/>
+      <g id="pestle"><rect x="99" y="-30" width="22" height="94" rx="11" fill="url(#wd)" stroke="#a88a62" stroke-width="2" transform="rotate(14 110 64)"/></g>
+      <!-- 香包 -->
+      <path d="M258 40Q252 128 276 138H324Q348 128 342 40Z" fill="rgba(255,250,245,.5)" stroke="#d6c6b8" stroke-width="2.5"/>
+      <rect id="fill" x="250" y="140" width="100" height="0" fill="#d8c9b8" clip-path="url(#pc)"/>
+      <path d="M256 42Q300 30 344 42" fill="none" stroke="#d6c6b8" stroke-width="3" stroke-linecap="round"/>
+      <path id="rib" d="M254 50Q300 62 346 50" fill="none" stroke="#c99a96" stroke-width="5" stroke-linecap="round"/>
+      <g id="bow" fill="#c99a96"><path d="M300 56q-22-14-26 0q4 14 26 0zM300 56q22-14 26 0q-4 14-26 0z"/><circle cx="300" cy="57" r="4.5" fill="#b98789"/><path d="M296 60l-8 22M304 60l8 22" stroke="#c99a96" stroke-width="4" stroke-linecap="round"/></g>
+      <!-- 木匙 -->
+      <g id="spoon"><path d="M112 28L82 -8" stroke="#c9a77a" stroke-width="6" stroke-linecap="round"/><ellipse cx="116" cy="34" rx="15" ry="9" transform="rotate(-48 116 34)" fill="#c9a77a" stroke="#a88a62" stroke-width="2"/><ellipse id="sp" cx="116" cy="33" rx="9" ry="4.500" transform="rotate(-48 116 33)" fill="#d8c9b8" opacity="0"/></g>
+    </svg>
+  </div>
+
+  <div class="bar"><span id="count"></span><button class="btn" type="button" id="act"></button></div>
+
+  <div class="tag" id="tag" hidden>
+    <p class="mix" id="mix"></p><p id="tEn"></p><p class="zh" id="tZh"></p>
+  </div>
+</main>
+<p class="note">Just for fun and fragrance, not medicine.<span class="zh">純粹好玩同香氣，唔係藥。</span></p>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var NS = "http://www.w3.org/2000/svg";
+  var M = [
+    { id: "rose", en: "Rose", zh: "玫瑰", c: "#d9a5ad", c2: "#c98a96", r: [4.6, 2.8], n: ["Love, softly.", "愛意，輕輕就好。"] },
+    { id: "lav", en: "Lavender", zh: "薰衣草", c: "#b5a3c4", c2: "#9b88ad", r: [3.2, 1.6], n: ["Calm comes slowly.", "安靜會慢慢嚟。"] },
+    { id: "mug", en: "Mugwort", zh: "艾草", c: "#9fae93", c2: "#7f9072", r: [5, 2], n: ["You are well guarded.", "你受到好好守護。"] },
+    { id: "fra", en: "Frankincense", zh: "乳香", c: "#e6d29c", c2: "#cdb76e", r: [3.4, 2.8], n: ["Breathe. Quiet is enough.", "呼吸，安靜已經足夠。"] },
+    { id: "cha", en: "Chamomile", zh: "甘菊", c: "#f1ead2", c2: "#e3c65b", r: [3.6, 2.4], n: ["Rest is allowed.", "你可以休息。"] },
+    { id: "lem", en: "Lemon peel", zh: "檸檬皮", c: "#e8d56e", c2: "#cdb93f", r: [5, 1.6], n: ["Fresh air, fresh start.", "清新嘅空氣，清新嘅開始。"] }
+  ];
+  var HINT = [
+    null,
+    ["Tap the herbs to add a pinch to the mortar. Up to 6 pinches.", "撳草藥，一撮一撮放入石臼，最多 6 撮。"],
+    ["Press the stick again and again until it turns to powder.", "用石杵一下一下壓，壓到變成粉。"],
+    ["Scoop the powder into the sachet with the spoon.", "用匙羹將粉舀入香包。"],
+    ["Your sachet is ready.", "香包做好喇。"]
+  ];
+  var stage = 1, mix = [], pressN = 0, scoopN = 0, busy = false;
+  var board = $("board"), bits = $("bits"), pow = $("pow"), fill = $("fill"), act = $("act"), work = $("work");
+  var rnd = function (a, b) { return a + Math.random() * (b - a); };
+  function mk(parent, tag, attrs) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; }
+  function shape(parent, m, x, y, s) {
+    mk(parent, "ellipse", { cx: x, cy: y, rx: m.r[0] * s, ry: m.r[1] * s, fill: Math.random() < .6 ? m.c : m.c2, transform: "rotate(" + Math.floor(rnd(0, 180)) + " " + x + " " + y + ")" });
+  }
+  M.forEach(function (m) {
+    var b = document.createElement("button"); b.type = "button"; b.className = "cell"; b.dataset.id = m.id;
+    var svg = document.createElementNS(NS, "svg"); svg.setAttribute("viewBox", "0 0 80 46");
+    for (var i = 0; i < 11; i++) shape(svg, m, rnd(14, 66), rnd(10, 38), 1.5);
+    if (m.id === "cha") for (var j = 0; j < 4; j++) mk(svg, "circle", { cx: rnd(18, 62), cy: rnd(14, 34), r: 2.2, fill: m.c2 });
+    b.appendChild(svg); b.insertAdjacentHTML("beforeend", m.en + '<span class="zh">' + m.zh + "</span>");
+    board.appendChild(b);
+  });
+
+  function hex(c) { return [1, 3, 5].map(function (i) { return parseInt(c.substr(i, 2), 16); }); }
+  function powderColor() {
+    var t = [0, 0, 0]; mix.forEach(function (id) { var c = hex(M.filter(function (m) { return m.id === id; })[0].c2); for (var i = 0; i < 3; i++) t[i] += c[i]; });
+    return "rgb(" + t.map(function (v) { return Math.round(v / mix.length * 0.75 + 255 * 0.25 * 0.85); }).join(",") + ")";
+  }
+  function ui() {
+    $("work").className = "work s" + stage;
+    var h = HINT[stage] || HINT[1];
+    $("hint").innerHTML = "<span></span><span class='zh'></span>"; $("hint").children[0].textContent = h[0]; $("hint").children[1].textContent = h[1];
+    $("count").textContent = stage === 1 ? "Pinches " + mix.length + "/6 · 已加 " + mix.length + "/6" : stage === 2 ? "Pressed " + pressN + "/6 · 已壓 " + pressN + "/6" : stage === 3 ? "Scoops " + scoopN + "/3 · 已舀 " + scoopN + "/3" : "";
+    act.innerHTML = stage === 1 ? 'Grind <span class="zh">磨粉</span>' : stage === 2 ? 'Press <span class="zh">壓</span>' : stage === 3 ? 'Scoop <span class="zh">舀粉</span>' : 'Make another <span class="zh">再做一個</span>';
+    act.disabled = (stage === 1 && mix.length === 0) || busy;
+    [].forEach.call(board.children, function (c) { c.disabled = stage !== 1 || mix.length >= 6; });
+  }
+
+  board.addEventListener("click", function (e) {
+    var c = e.target.closest(".cell"); if (!c || stage !== 1 || mix.length >= 6) return;
+    var m = M.filter(function (x) { return x.id === c.dataset.id; })[0];
+    mix.push(m.id);
+    for (var i = 0; i < 6; i++) shape(bits, m, rnd(66, 154), rnd(61, 73), 1.3);
+    ui();
+  });
+
+  function press() {
+    if (busy) return; busy = true; work.classList.add("press");
+    pressN++; var p = pressN / 6;
+    bits.style.opacity = String(1 - p * 0.95);
+    pow.setAttribute("rx", 64 * Math.min(1, p * 1.05)); pow.setAttribute("ry", 12.5 * Math.min(1, p * 1.05));
+    setTimeout(function () {
+      work.classList.remove("press"); busy = false;
+      if (pressN >= 6) { stage = 3; bits.innerHTML = ""; }
+      ui();
+    }, 420);
+  }
+  function scoop() {
+    if (busy) return; busy = true; $("sp").setAttribute("opacity", ".95"); work.classList.add("scoop");
+    setTimeout(function () { $("sp").setAttribute("opacity", "0"); scoopN++; var f = scoopN / 3; fill.setAttribute("y", 140 - 98 * f); fill.setAttribute("height", 98 * f + 2); pow.setAttribute("rx", 64 * (1 - f * 0.9)); pow.setAttribute("ry", 12.5 * (1 - f * 0.9)); }, 740);
+    setTimeout(function () {
+      work.classList.remove("scoop"); busy = false;
+      if (scoopN >= 3) { stage = 4; finish(); }
+      ui();
+    }, 1250);
+  }
+  function finish() {
+    var cnt = {}; mix.forEach(function (id) { cnt[id] = (cnt[id] || 0) + 1; });
+    var top = M.slice().sort(function (a, b) { return (cnt[b.id] || 0) - (cnt[a.id] || 0); })[0];
+    $("mix").textContent = M.filter(function (m) { return cnt[m.id]; }).map(function (m) { return m.en + " " + m.zh + " ×" + cnt[m.id]; }).join(" · ");
+    $("tEn").textContent = top.n[0]; $("tZh").textContent = top.n[1];
+    $("tag").hidden = false;
+  }
+  function reset() {
+    stage = 1; mix = []; pressN = 0; scoopN = 0; busy = false;
+    bits.innerHTML = ""; bits.style.opacity = "1"; pow.setAttribute("rx", 0); pow.setAttribute("ry", 0);
+    fill.setAttribute("height", 0); fill.setAttribute("y", 140); $("tag").hidden = true; ui();
+  }
+  function main() {
+    if (stage === 1) {
+      if (!mix.length) return;
+      stage = 2; pow.setAttribute("fill", powderColor()); fill.setAttribute("fill", powderColor()); $("sp").setAttribute("fill", powderColor()); ui();
+    } else if (stage === 2) press(); else if (stage === 3) scoop(); else reset();
+  }
+  act.addEventListener("click", main);
+  work.addEventListener("click", function () { if (stage === 2 || stage === 3) main(); });
+  reset();
+})();
+</script>
+</body>
+</html>
