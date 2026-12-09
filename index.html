@@ -2459,9 +2459,11 @@ if (
     document.querySelectorAll("#runeFruits .rune-fruit")
   );
 
-  runeDrawButton.addEventListener("click", async () => {
+runeDrawButton.addEventListener("click", async () => {
 
     if (runeDrawButton.disabled) return;
+
+    playRuneGlassSound();
 
     runeDrawButton.disabled = true;
 
