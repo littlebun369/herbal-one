@@ -1550,22 +1550,58 @@ footer {
   margin-bottom: 10px;
 }
 
+  
 .rune-resting-place {
   width: 54px;
   height: 54px;
   margin: 0 auto 9px;
   border-radius: 18px;
-  border: 1px solid rgba(255,255,255,.8);
-  background: #eee7dc;
+  border: 1px solid rgba(255,255,255,.85);
+  background: linear-gradient(
+    145deg,
+    #fffdf8 0%,
+    #eee7dc 48%,
+    #d8cfc3 100%
+  );
   display: grid;
   place-items: center;
   font-family: serif;
   font-size: 30px;
   color: #62594f;
+  text-shadow:
+    1px 1px 1px rgba(255,255,255,.9),
+    -1px -1px 1px rgba(90,75,60,.18);
   box-shadow:
-    inset 2px 2px 6px rgba(255,255,255,.7),
-    0 3px 8px rgba(80,65,50,.12);
+    inset 2px 2px 5px rgba(255,255,255,.9),
+    inset -3px -3px 7px rgba(120,100,80,.13),
+    0 4px 9px rgba(80,65,50,.16),
+    0 0 12px rgba(255,255,255,.45);
+  transition: box-shadow .35s ease;
 }
+
+.rune-resting-place.is-landing {
+  animation: runeLanding .65s ease, runeGlow 1.8s ease-in-out;
+}
+
+@keyframes runeGlow {
+  0% {
+    box-shadow:
+      inset 2px 2px 5px rgba(255,255,255,.9),
+      0 0 0 rgba(255,255,255,0);
+  }
+  50% {
+    box-shadow:
+      inset 2px 2px 5px rgba(255,255,255,.95),
+      0 0 18px rgba(255,255,255,.9),
+      0 0 25px rgba(213,200,180,.5);
+  }
+  100% {
+    box-shadow:
+      inset 2px 2px 5px rgba(255,255,255,.9),
+      0 4px 9px rgba(80,65,50,.16);
+  }
+}
+
 
 .rune-result p {
   color: #786b5e;
