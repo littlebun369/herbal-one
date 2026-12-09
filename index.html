@@ -2026,7 +2026,7 @@ body.rune-panel-open {
 
     <div class="cb-base"></div>
 
-    <div class="cb-sign">Meow Clinic <small>Meow醫生診所</small></div>
+    <div class="cb-sign">Meow Clinic <small>醫生診所</small></div>
   </a>
 </div>
 <section class="counter">
@@ -2505,7 +2505,48 @@ if (
     <iframe src="sachet.html" title="Herbal Sachet"></iframe>
   </div>
 </div>
+/* ===== OPEN / CLOSE HERBAL SACHET ===== */
 
+const sachetOverlay = document.getElementById("sachetOverlay");
+const openSachet = document.getElementById("openSachet");
+const openSachet2 = document.getElementById("openSachet2");
+const closeSachet = document.getElementById("closeSachet");
+
+if (sachetOverlay && closeSachet) {
+
+  function showSachet() {
+    sachetOverlay.hidden = false;
+    document.body.classList.add("sachet-panel-open");
+    closeSachet.focus();
+  }
+
+  function hideSachet() {
+    sachetOverlay.hidden = true;
+    document.body.classList.remove("sachet-panel-open");
+  }
+
+  if (openSachet) {
+    openSachet.addEventListener("click", showSachet);
+  }
+
+  if (openSachet2) {
+    openSachet2.addEventListener("click", showSachet);
+  }
+
+  closeSachet.addEventListener("click", hideSachet);
+
+  sachetOverlay.addEventListener("click", (event) => {
+    if (event.target === sachetOverlay) {
+      hideSachet();
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !sachetOverlay.hidden) {
+      hideSachet();
+    }
+  });
+}
 </script>
 </body>
 </html>
