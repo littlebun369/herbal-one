@@ -2576,17 +2576,47 @@ if (sachetOverlay && closeSachet) {
 
   closeSachet.addEventListener("click", hideSachet);
 
+  // ===== SUSU SCRATCH POPUP =====
+
+  const openScratch = document.getElementById("openScratch");
+  const scratchOverlay = document.getElementById("scratchOverlay");
+  const closeScratch = document.getElementById("closeScratch");
+
+  function showScratch() {
+    scratchOverlay.hidden = false;
+  }
+
+  function hideScratch() {
+    scratchOverlay.hidden = true;
+  }
+
+  if (openScratch) {
+    openScratch.addEventListener("click", showScratch);
+  }
+
+  closeScratch.addEventListener("click", hideScratch);
+
+  scratchOverlay.addEventListener("click", (event) => {
+    if (event.target === scratchOverlay) {
+      hideScratch();
+    }
+  });
+
+
   sachetOverlay.addEventListener("click", (event) => {
     if (event.target === sachetOverlay) {
       hideSachet();
     }
   });
 
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && !sachetOverlay.hidden) {
-      hideSachet();
-    }
-  });
+  
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    if (!sachetOverlay.hidden) hideSachet();
+    if (!scratchOverlay.hidden) hideScratch();
+  }
+});
+
 }
 </script>
 </body>
