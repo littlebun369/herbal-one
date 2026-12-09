@@ -2500,15 +2500,7 @@ if (
     runeDrawButton.disabled = false;
   });
 }
-<!-- HERBAL SACHET POPUP -->
-<div class="sachet-overlay" id="sachetOverlay" hidden>
-  <div class="sachet-panel">
-    <button type="button" class="sachet-close" id="closeSachet"
-            aria-label="Close">×</button>
 
-    <iframe src="sachet.html" title="Herbal Sachet"></iframe>
-  </div>
-</div>
 /* ===== OPEN / CLOSE HERBAL SACHET ===== */
 
 const sachetOverlay = document.getElementById("sachetOverlay");
@@ -2551,6 +2543,16 @@ if (sachetOverlay && closeSachet) {
     }
   });
 }
+<!-- HERBAL SACHET POPUP -->
+<div class="sachet-overlay" id="sachetOverlay" hidden>
+  <div class="sachet-panel">
+    <button type="button" class="sachet-close" id="closeSachet"
+            aria-label="Close">×</button>
+
+    <iframe src="sachet.html" title="Herbal Sachet"></iframe>
+  </div>
+</div>
+
 </script>
 </body>
 </html>
