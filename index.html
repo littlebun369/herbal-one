@@ -2236,6 +2236,11 @@ if (runeOverlay && openRuneTree && closeRuneTree) {
 
   closeRuneTree.addEventListener("click", () => {
     runeOverlay.hidden = true;
+      runeSymbol.textContent = "·";
+  runeSymbol.className = "rune-resting-place";
+  runeName.textContent = "A little reminder";
+  runeMessage.textContent = "A little reminder for this moment.";
+  runeStatus.textContent = "Choose a little moment for yourself.";
     document.body.classList.remove("rune-panel-open");
     openRuneTree.focus();
   });
