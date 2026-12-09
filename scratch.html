@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scratch Moment 搔癢時刻 — Little Shop</title>
+<style>
+:root{--cream:#f5f0e7;--brown:#786b5e;--soft:#a19487}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--brown);font-family:Georgia,"Noto Serif TC",serif;line-height:1.6}
+.zh{font-family:"PingFang HK","Noto Sans TC","Microsoft JhengHei",sans-serif}
+.top{max-width:520px;margin:0 auto;padding:16px 16px 0}
+.back{display:inline-block;padding:7px 15px;border:1px solid #d8cbbe;border-radius:20px;background:#f4eee5;color:#76695f;font-size:12px;text-decoration:none}
+header{text-align:center;padding:12px 15px 0}
+h1{margin:4px 0 2px;font-size:30px;font-weight:normal;letter-spacing:2px}
+#hint{margin:6px 0 0;min-height:46px;font-size:13px;color:var(--soft)}#hint span{display:block}
+.stage{max-width:420px;margin:8px auto 0;padding:6px;background:#edf0e7;border:1px solid #d5dac9;border-radius:36px}
+.stage svg{display:block;width:100%;height:auto;overflow:visible}
+#cat{transition:transform .9s ease}
+#cat.l{transform:translateX(-380px)}#cat.r{transform:translateX(380px)}#cat.nt{transition:none}
+#body{animation:br 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes br{50%{transform:scaleY(1.02)}}
+#cat .happy,#cat.happy .open{display:none}#cat.happy .happy{display:inline}
+#spot{cursor:pointer;transition:opacity .35s}
+.glow{animation:pulse 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{50%{transform:scale(1.35);opacity:.65}}
+#scr{transition:transform .4s ease}
+.scratching #rub{animation:rub .22s ease-in-out 5}
+@keyframes rub{50%{transform:translate(8px,6px)}}
+#gift{display:none}#gift.on{display:block;animation:pop .6s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pop{from{opacity:0;transform:translate(150px,206px) scale(.3)}to{opacity:1;transform:translate(150px,196px) scale(1)}}
+.tw{animation:tw 1.4s ease-in-out infinite;opacity:0}.on~.tw{opacity:1}.tw:nth-child(odd){animation-delay:.5s}
+@keyframes tw{0%,100%{opacity:.2}50%{opacity:1}}
+.bar{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin:12px 0 0;min-height:44px}
+#count{font-size:12px;color:var(--soft)}
+.btn{padding:10px 24px;background:#fffdf8;color:var(--brown);border:1px solid #c9b79f;border-radius:22px;font:inherit;font-size:14px;box-shadow:0 3px 0 #d6c6b1;cursor:pointer}
+.btn:hover{background:#f3eadc}.btn .zh{margin-left:4px;color:var(--soft)}.btn[hidden]{display:none}
+.btn:focus-visible{outline:2px solid #92775d;outline-offset:2px}
+.card{margin:14px auto 0;max-width:340px;padding:16px 18px;text-align:center;background:#fffaf2;border:1px solid #dfd2bd;border-radius:14px;box-shadow:0 5px 12px rgba(120,107,94,.12);animation:cp .6s cubic-bezier(.3,1.4,.5,1)}
+.card[hidden]{display:none}.card h2{margin:0 0 6px;font-size:18px;font-weight:600}.card h2 .zh{margin-left:6px;font-size:15px}
+.card p{margin:4px 0;font-size:14px}.card .zh{color:var(--soft)}
+@keyframes cp{from{opacity:0;transform:translateY(14px) scale(.92)}}
+.note{max-width:460px;margin:12px auto 30px;padding:0 16px;text-align:center;font-size:11px;color:var(--soft)}.note span{display:block}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top"><a class="back" href="./">← Herbal Corner <span class="zh">涼茶鋪</span></a></div>
+<header>
+  <h1>Scratch Moment <span class="zh">搔癢時刻</span></h1>
+  <p id="hint" role="status" aria-live="polite"></p>
+</header>
+
+<main>
+  <div class="stage">
+    <svg viewBox="0 0 300 240" aria-label="Susu the cat, with a glowing itchy spot">
+      <defs>
+        <radialGradient id="gl"><stop offset="0" stop-color="#fff8d6" stop-opacity="1"/><stop offset=".55" stop-color="#ffefb0" stop-opacity=".7"/><stop offset="1" stop-color="#ffe9a0" stop-opacity="0"/></radialGradient>
+        <radialGradient id="gm" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#f3f7fb"/><stop offset=".5" stop-color="#b9cadb"/><stop offset="1" stop-color="#8fa3b5"/></radialGradient>
+      </defs>
+      <ellipse cx="150" cy="218" rx="112" ry="12" fill="rgba(120,107,94,.14)"/>
+      <g id="cat">
+        <path d="M206 168Q256 150 240 104Q236 94 228 100" fill="none" stroke="#fffdf8" stroke-width="16" stroke-linecap="round"/>
+        <path d="M206 168Q256 150 240 104Q236 94 228 100" fill="none" stroke="#c8c0b5" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+        <g id="body">
+          <ellipse cx="150" cy="156" rx="64" ry="58" fill="#fffdf8" stroke="#c8c0b5" stroke-width="2.5"/>
+          <ellipse cx="124" cy="206" rx="19" ry="9" fill="#fffdf8" stroke="#c8c0b5" stroke-width="2"/><ellipse cx="176" cy="206" rx="19" ry="9" fill="#fffdf8" stroke="#c8c0b5" stroke-width="2"/>
+          <path d="M108 62L112 34L136 52Z M192 62L188 34L164 52Z" fill="#fffdf8" stroke="#c8c0b5" stroke-width="2.5" stroke-linejoin="round"/>
+          <ellipse cx="150" cy="88" rx="48" ry="42" fill="#fffdf8" stroke="#c8c0b5" stroke-width="2.5"/>
+          <ellipse cx="170" cy="58" rx="13" ry="9" fill="#4d4945" transform="rotate(-20 170 58)"/>
+          <g class="open" fill="#302d29"><ellipse cx="132" cy="90" rx="5" ry="6.500"/><ellipse cx="168" cy="90" rx="5" ry="6.500"/></g>
+          <g class="happy" fill="none" stroke="#302d29" stroke-width="3" stroke-linecap="round"><path d="M125 92q7-9 14 0M161 92q7-9 14 0"/></g>
+          <ellipse cx="150" cy="103" rx="5" ry="3.800" fill="#d99b9b"/>
+          <ellipse cx="120" cy="104" rx="8" ry="5" fill="#e3a9a0" opacity=".45"/><ellipse cx="180" cy="104" rx="8" ry="5" fill="#e3a9a0" opacity=".45"/>
+        </g>
+        <g id="gift"></g>
+      </g>
+      <g id="spot" opacity="0"><circle class="glow" r="17" fill="url(#gl)"/><circle r="6" fill="#fff8d6"/><circle r="26" fill="transparent"/></g>
+      <g id="scr" style="transform:translate(238px,112px)"><g id="rub">
+        <path d="M0 0L58 86" stroke="#c9a77a" stroke-width="7" stroke-linecap="round"/><path d="M0 0L58 86" stroke="#e0c79e" stroke-width="2" stroke-linecap="round"/>
+        <path d="M0 0l-11 -7M0 0l-13 3M0 0l-7 11" stroke="#a88a62" stroke-width="4" stroke-linecap="round"/><circle r="5.500" fill="#c9a77a" stroke="#a88a62" stroke-width="1.500"/>
+      </g></g>
+    </svg>
+  </div>
+
+  <div class="bar"><span id="count"></span><button class="btn" type="button" id="again" hidden>Scratch again <span class="zh">再搔一次</span></button></div>
+  <div class="card" id="card" hidden><h2 id="gName"></h2><p id="gEn"></p><p class="zh" id="gZh"></p></div>
+</main>
+<p class="note">Just for fun and good wishes.<span class="zh">純粹好玩，送上祝福。</span></p>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var GIFTS = [
+    { n: ["Gold coin (Koban)", "小判金幣"], en: "Wealth and prosperity. An oval Edo-period gold coin, once worth one ryo.", zh: "財運亨通。江戶時代嘅橢圓形金幣，一枚價值一両。",
+      svg: '<ellipse rx="19" ry="25" fill="#d9bd78" stroke="#b8974a" stroke-width="2.500"/><ellipse rx="13" ry="19" fill="none" stroke="#b8974a" stroke-width="1.500"/><text y="3.500" font-size="8.500" text-anchor="middle" fill="#8f7433" font-family="serif">千万両</text>' },
+    { n: ["Fish", "鯉魚"], en: "Abundance and vitality. Carp and sea bream mean a bountiful catch and overflowing luck.", zh: "豐盛同活力。鯉魚同鯛魚代表滿載而歸，福氣滿溢。",
+      svg: '<path d="M-24 0Q-6 -17 14 -4L27 -13V13L14 4Q-6 17 -24 0Z" fill="#e3a08a" stroke="#c4806a" stroke-width="2"/><circle cx="-14" cy="-2" r="2.500" fill="#4a3b36"/><path d="M-3 -8q4 8 0 16M6 -6q4 6 0 12" fill="none" stroke="#c4806a" stroke-width="1.500"/>' },
+    { n: ["Lucky mallet", "打出小槌"], en: "Sudden good fortune. The magic money mallet of Daikokuten; shake it and riches pour out.", zh: "意外之財。大黑天嘅打出小槌，據說搖一搖，財源就滾滾而來。",
+      svg: '<g transform="rotate(-24)"><rect x="-3" y="-4" width="6" height="32" rx="3" fill="#c9a77a" stroke="#a88a62"/><rect x="-18" y="-26" width="36" height="24" rx="10" fill="#b99b7c" stroke="#8f7157" stroke-width="2"/><rect x="-7" y="-26" width="4" height="24" fill="#d9bd78"/><rect x="4" y="-26" width="4" height="24" fill="#d9bd78"/></g>' },
+    { n: ["Round gem", "圓寶珠"], en: "Money luck and wisdom. A round stone like a crystal ball, bringing guidance and sharp judgment.", zh: "招財同智慧。圓圓嘅寶珠似水晶球，帶來指引同敏銳嘅判斷。",
+      svg: '<circle r="21" fill="url(#gm)" stroke="#8fa3b5" stroke-width="2"/><ellipse cx="-8" cy="-9" rx="7" ry="3.800" fill="#fff" opacity=".75" transform="rotate(-32 -8 -9)"/>' }
+  ];
+  var SPOTS = [[120, 136], [180, 142], [150, 170], [114, 166], [186, 168], [150, 128]];
+  var REST = "translate(238px,112px)";
+  var cat = $("cat"), spot = $("spot"), scr = $("scr"), gift = $("gift");
+  var left, busy, cur, order, last = -1, timers = [];
+  function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+  function hint(en, zh) { $("hint").innerHTML = "<span></span><span class='zh'></span>"; $("hint").children[0].textContent = en; $("hint").children[1].textContent = zh; }
+  function count() { $("count").textContent = left > 0 ? "Itchy spots left " + left + " · 仲有 " + left + " 處" : ""; }
+  function place() {
+    cur = order.shift(); spot.setAttribute("transform", "translate(" + cur[0] + " " + cur[1] + ")");
+    spot.style.opacity = 1; busy = false; count();
+  }
+  function reset() {
+    timers.forEach(clearTimeout); timers = [];
+    left = 3; busy = true; order = SPOTS.slice().sort(function () { return Math.random() - 0.5; });
+    cat.className.baseVal = ""; gift.setAttribute("class", ""); gift.innerHTML = "";
+    $("card").hidden = true; $("again").hidden = true; scr.style.transform = REST;
+    hint("Susu is itchy! Click the glowing spot.", "蘇蘇好痕！撳一撳發光嘅位置。");
+    later(place, 300);
+  }
+  spot.addEventListener("click", function () {
+    if (busy) return; busy = true;
+    scr.style.transform = "translate(" + cur[0] + "px," + cur[1] + "px)";
+    later(function () { cat.classList.add("happy"); $("scr").classList.add("scratching"); hint("Ahh… right there!", "啊…就係嗰度！"); }, 450);
+    later(function () {
+      scr.classList.remove("scratching"); scr.style.transform = REST; spot.style.opacity = 0; left--; count();
+      if (left > 0) { hint("Mmm, a little more…", "嗯…再多少少…"); cat.classList.remove("happy"); later(place, 500); }
+      else leave();
+    }, 1750);
+  });
+  function leave() {
+    hint("Susu is off to fetch something…", "蘇蘇去攞啲嘢返嚟…");
+    cat.classList.add("l");
+    later(function () {
+      var i; do { i = Math.floor(Math.random() * GIFTS.length); } while (i === last); last = i;
+      var g = GIFTS[i]; gift.innerHTML = g.svg; cat.classList.remove("happy");
+      cat.classList.add("nt", "r"); cat.classList.remove("l"); void cat.getBoundingClientRect(); cat.classList.remove("nt", "r");
+      later(function () {
+        gift.setAttribute("class", "on");
+        hint("Susu is back, with a gift!", "蘇蘇返嚟喇，仲攞咗份禮物！");
+        $("gName").innerHTML = g.n[0] + ' <span class="zh"></span>'; $("gName").querySelector(".zh").textContent = g.n[1];
+        $("gEn").textContent = g.en; $("gZh").textContent = g.zh; $("card").hidden = false; $("again").hidden = false;
+      }, 1000);
+    }, 1500);
+  }
+  $("again").addEventListener("click", reset);
+  reset();
+})();
+</script>
+</body>
+</html>
