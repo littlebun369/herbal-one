@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Incense Room 香道小室 — Little Shop</title>
+<style>
+:root{--cream:#f5f0e7;--brown:#786b5e;--soft:#a19487}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--brown);font-family:Georgia,"Noto Serif TC",serif;line-height:1.6}
+.zh{font-family:"PingFang HK","Noto Sans TC","Microsoft JhengHei",sans-serif}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;max-width:560px;margin:0 auto;padding:16px 16px 0}
+.back,.sound{padding:7px 15px;border:1px solid #d8cbbe;border-radius:20px;background:#f4eee5;color:#76695f;font:inherit;font-size:12px;text-decoration:none;cursor:pointer}
+.sound.on{background:#c5c4de;border-color:#a2a1c2;color:#514f70}
+header{text-align:center;padding:12px 15px 2px}
+h1{margin:4px 0 2px;font-size:30px;font-weight:normal;letter-spacing:2px}
+header p{margin:0;color:var(--soft);font-size:13px}
+.wrap{max-width:520px;margin:10px auto 0;padding:0 14px}
+.room{padding:6px;background:#edf0e7;border:1px solid #d5dac9;border-radius:34px}
+.room svg{display:block;width:100%;height:auto}
+#pL,#pR{transition:transform 1.5s ease}
+.open #pL{transform:translateX(-96px)}.open #pR{transform:translateX(96px)}
+.sc{display:none}.sc.on{display:inline}
+.line{min-height:60px;margin:10px 4px 0;text-align:center;font-size:14px}.line span{display:block}.line .zh{color:var(--soft);font-size:13px}
+.boxes{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:6px}
+.bx{padding:8px 2px 6px;background:#fffdf8;border:1px solid #e0d6c6;border-radius:14px;color:var(--brown);font:inherit;font-size:11px;line-height:1.3;cursor:pointer;text-align:center;transition:transform .15s}
+.bx i{display:block;width:100%;max-width:52px;height:30px;margin:0 auto 5px;border-radius:5px;background:linear-gradient(#c9a77a,#b08f64);box-shadow:inset 0 -6px 0 var(--c),0 2px 0 #8f7157}
+.bx b{display:block;font-weight:normal;font-size:12px}.bx .zh{display:block;color:var(--soft);font-size:11px}
+.bx:hover:not(:disabled){transform:translateY(-3px)}.bx[aria-pressed="true"]{border:2px solid #a39482;background:#f6efe2}.bx:disabled{opacity:.55;cursor:default}
+.row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:14px 0 0}
+.btn{padding:10px 24px;background:#fffdf8;color:var(--brown);border:1px solid #c9b79f;border-radius:22px;font:inherit;font-size:14px;box-shadow:0 3px 0 #d6c6b1;cursor:pointer}
+.btn:hover:not(:disabled){background:#f3eadc}.btn:disabled{opacity:.5;cursor:default}.btn .zh{margin-left:4px;color:var(--soft)}.btn[hidden]{display:none}
+.btn:focus-visible,.bx:focus-visible,.sound:focus-visible{outline:2px solid #92775d;outline-offset:2px}
+#smoke path{fill:none;stroke:var(--sm,#fff);stroke-width:4;stroke-linecap:round;opacity:0}
+.lit #smoke path{animation:sm 3.2s ease-out infinite}.lit #smoke path:nth-child(2){animation-delay:1s}.lit #smoke path:nth-child(3){animation-delay:2s}
+@keyframes sm{0%{opacity:0;transform:translateY(0)}20%{opacity:.8}100%{opacity:0;transform:translateY(-44px)}}
+#tip{opacity:0}.lit #tip{opacity:1;animation:gl 1.4s ease-in-out infinite}@keyframes gl{50%{opacity:.55}}
+#stick{opacity:0}.has #stick{opacity:1}
+.fy{animation:fy 26s linear infinite alternate}@keyframes fy{from{transform:translateX(0)}to{transform:translateX(120px)}}
+.pt{animation:pt 7s linear infinite}.pt:nth-child(2n){animation-delay:2.5s}.pt:nth-child(3n){animation-delay:4.5s}@keyframes pt{from{transform:translate(0,-6px);opacity:0}15%{opacity:.9}to{transform:translate(-26px,150px);opacity:0}}
+.note{max-width:480px;margin:14px auto 30px;padding:0 16px;text-align:center;font-size:11px;color:var(--soft)}.note span{display:block}
+@media(max-width:480px){.boxes{grid-template-columns:repeat(3,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top"><a class="back" href="./">← Herbal Corner <span class="zh">涼茶鋪</span></a><button class="sound" id="sound" type="button" aria-pressed="false">Sound Off</button></div>
+<header><h1>Incense Room <span class="zh">香道小室</span></h1><p>Pick a scent. Light it. See where it takes you. <span class="zh">揀一款香，點起佢，睇下帶你去邊。</span></p></header>
+
+<main class="wrap">
+  <div class="room" id="room">
+    <svg viewBox="0 0 400 300" aria-label="A quiet Japanese room with a sliding door, a cushion and an incense stand">
+      <defs>
+        <clipPath id="vc"><rect x="100" y="30" width="200" height="170"/></clipPath>
+        <linearGradient id="gEg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1d3b2"/><stop offset="1" stop-color="#f8ead2"/></linearGradient>
+        <linearGradient id="gJp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9d3e6"/><stop offset="1" stop-color="#f1e3e5"/></linearGradient>
+        <linearGradient id="gFr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9c9cf"/><stop offset="1" stop-color="#f8eee4"/></linearGradient>
+        <linearGradient id="gHk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#232a44"/><stop offset=".7" stop-color="#4a4f75"/><stop offset="1" stop-color="#8a7a98"/></linearGradient>
+        <linearGradient id="gUk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4dde0"/><stop offset="1" stop-color="#eef0ea"/></linearGradient>
+        <pattern id="tat" width="60" height="82" patternUnits="userSpaceOnUse"><rect width="60" height="82" fill="#b9c0a4"/><path d="M0 0H60M0 41H60" stroke="#9aa384" stroke-width="2"/><path d="M0 0V82" stroke="#9aa384" stroke-width="1"/></pattern>
+      </defs>
+      <!-- 窗外景色 -->
+      <g clip-path="url(#vc)">
+        <g class="sc" id="v-egypt"><rect x="100" y="30" width="200" height="170" fill="url(#gEg)"/><circle cx="240" cy="72" r="20" fill="#f2c9a0"/><path d="M104 152L170 78L236 152Z" fill="#d6b48a"/><path d="M170 78L236 152H196Z" fill="#c39f72"/><path d="M206 152L246 102L290 152Z" fill="#dbbb90"/><path d="M246 102L290 152H262Z" fill="#c9a97c"/><path d="M122 152L142 130L162 152Z" fill="#d2b084"/><path d="M100 154Q150 140 200 156T300 150V200H100Z" fill="#e6c99c"/><path d="M100 178Q160 162 220 180T300 174V200H100Z" fill="#dcbb8c"/></g>
+        <g class="sc" id="v-japan"><rect x="100" y="30" width="200" height="170" fill="url(#gJp)"/><path d="M100 150Q140 128 170 146T240 142T300 150V200H100Z" fill="#b6c0d6"/><path d="M122 160L200 70L278 160Z" fill="#8f98b8"/><path d="M178 94L200 70L222 94Q210 102 200 93Q190 102 178 94Z" fill="#fbf7f4"/><rect x="100" y="162" width="200" height="38" fill="#bfcde0"/><path d="M130 170h40M210 180h60" stroke="#fff" stroke-opacity=".6" stroke-width="2"/><path d="M296 34Q270 48 244 40" stroke="#8f6e6a" stroke-width="3" fill="none"/><g fill="#e9b5c0"><circle cx="286" cy="40" r="5"/><circle cx="270" cy="46" r="5"/><circle cx="254" cy="42" r="4.500"/><circle cx="280" cy="52" r="4"/></g><g fill="#f0c3cc"><circle class="pt" cx="270" cy="52" r="2.500"/><circle class="pt" cx="250" cy="48" r="2.500"/><circle class="pt" cx="285" cy="58" r="2.500"/></g></g>
+        <g class="sc" id="v-france"><rect x="100" y="30" width="200" height="170" fill="url(#gFr)"/><g fill="none" stroke="#6b5f66" stroke-width="3" stroke-linejoin="round"><path d="M200 50L206 92L218 134L232 186M200 50L194 92L182 134L168 186"/><path d="M196 92H204M190 114H210M182 134H218"/><path d="M178 186Q200 140 222 186"/><path d="M186 112L214 134M214 112L186 134" stroke-width="1.800"/></g><rect x="184" y="88" width="32" height="5" fill="#6b5f66"/><rect x="176" y="132" width="48" height="5" fill="#6b5f66"/><rect x="100" y="30" width="62" height="22" fill="#fff"/><path d="M100 30h62v14q-8 8-15.500 0q-8 8-15.500 0q-8 8-15.500 0q-8 8-15.500 0z" fill="#d9a5ad"/><path d="M110 30v14M130 30v14M150 30v14" stroke="#f7ece3" stroke-width="5"/><ellipse cx="130" cy="186" rx="24" ry="5" fill="#cbb9a6"/><rect x="127" y="178" width="6" height="8" fill="#8f7762"/><ellipse cx="130" cy="176" rx="14" ry="3.500" fill="#fffdf8" stroke="#cbb9a6"/><path d="M122 168h16l-2 8h-12z" fill="#fffdf8" stroke="#cbb9a6"/><path d="M100 190H300V200H100Z" fill="#d9c9b8"/></g>
+        <g class="sc" id="v-hk"><rect x="100" y="30" width="200" height="170" fill="url(#gHk)"/><circle cx="266" cy="52" r="10" fill="#f4e8dc" opacity=".9"/><g fill="#2b3150"><rect x="104" y="112" width="22" height="48"/><rect x="128" y="94" width="18" height="66"/><rect x="148" y="70" width="22" height="90"/><path d="M148 70L159 52L170 70Z"/><rect x="172" y="104" width="24" height="56"/><rect x="198" y="84" width="20" height="76"/><rect x="220" y="110" width="22" height="50"/><rect x="244" y="96" width="24" height="64"/><rect x="270" y="120" width="30" height="40"/></g><g fill="#f5d88a" opacity=".85"><rect x="110" y="120" width="3" height="3"/><rect x="116" y="132" width="3" height="3"/><rect x="133" y="104" width="3" height="3"/><rect x="137" y="120" width="3" height="3"/><rect x="153" y="84" width="3" height="3"/><rect x="160" y="100" width="3" height="3"/><rect x="157" y="124" width="3" height="3"/><rect x="178" y="114" width="3" height="3"/><rect x="185" y="130" width="3" height="3"/><rect x="204" y="94" width="3" height="3"/><rect x="208" y="112" width="3" height="3"/><rect x="226" y="120" width="3" height="3"/><rect x="250" y="108" width="3" height="3"/><rect x="258" y="124" width="3" height="3"/><rect x="278" y="132" width="3" height="3"/></g><rect x="100" y="160" width="200" height="40" fill="#2f3556"/><g stroke="#f5d88a" stroke-opacity=".5" stroke-width="2"><path d="M150 168h30M200 176h24M250 170h26M120 182h20"/></g><g class="fy"><g transform="translate(108 164)"><path d="M0 8h34l-5 9h-24z" fill="#f4f1ea"/><rect x="6" y="1" width="20" height="7" fill="#e8e3d8"/><rect x="2" y="11" width="30" height="2.500" fill="#7fae94"/></g></g></g>
+        <g class="sc" id="v-uk"><rect x="100" y="30" width="200" height="170" fill="url(#gUk)"/><g fill="#fff" opacity=".7"><ellipse cx="150" cy="56" rx="30" ry="7"/><ellipse cx="240" cy="74" rx="36" ry="7"/></g><path d="M100 128Q150 100 200 124T300 112V200H100Z" fill="#a7b79a"/><path d="M100 156Q160 132 220 154T300 146V200H100Z" fill="#8fa385"/><g fill="#b5a3c4" opacity=".8"><ellipse cx="140" cy="170" rx="18" ry="4"/><ellipse cx="236" cy="176" rx="22" ry="4"/></g><path d="M220 124L232 96L248 100L256 84L276 88L284 110L300 112V150L220 150Z" fill="#9b9c96"/><path d="M232 96L248 100L244 126L226 124Z" fill="#b2b3ac"/><path d="M256 84L276 88L272 112L252 110Z" fill="#aaaba4"/><path d="M262 124L284 110V150L258 150Z" fill="#85867f"/><path d="M100 184Q180 168 300 182V200H100Z" fill="#7f9674"/></g>
+      </g>
+      <!-- 障子門 -->
+      <g id="pL"><rect x="100" y="30" width="100" height="170" fill="#f7f0e2" stroke="#a98767" stroke-width="4"/><path d="M133 30V200M167 30V200M100 87H200M100 143H200" stroke="#b99b7c" stroke-width="2"/></g>
+      <g id="pR"><rect x="200" y="30" width="100" height="170" fill="#f4ecdc" stroke="#a98767" stroke-width="4"/><path d="M233 30V200M267 30V200M200 87H300M200 143H300" stroke="#b99b7c" stroke-width="2"/></g>
+      <!-- 牆 -->
+      <path fill-rule="evenodd" d="M0 0H400V218H0ZM100 30H300V200H100Z" fill="#ebe3d4"/>
+      <rect x="92" y="22" width="216" height="10" fill="#8f7157"/><rect x="92" y="22" width="8" height="180" fill="#8f7157"/><rect x="300" y="22" width="8" height="180" fill="#8f7157"/>
+      <!-- 露台 -->
+      <rect x="86" y="200" width="228" height="18" fill="#c8aa89"/><path d="M86 209H314M150 200V218M214 200V218M270 200V218" stroke="#a98a68" stroke-width="1.500"/>
+      <rect x="88" y="176" width="6" height="24" fill="#8f7157"/><rect x="306" y="176" width="6" height="24" fill="#8f7157"/>
+      <!-- 榻榻米 -->
+      <rect x="0" y="218" width="400" height="82" fill="url(#tat)"/><rect x="0" y="218" width="400" height="5" fill="#8f7762" opacity=".4"/>
+      <!-- 蒲團 -->
+      <ellipse cx="168" cy="282" rx="62" ry="6" fill="#00000022"/><rect x="108" y="250" width="120" height="30" rx="13" fill="#c99a96" stroke="#b98789" stroke-width="2.500"/><path d="M118 258H218" stroke="#e6c7c3" stroke-width="2" stroke-dasharray="4 4"/><circle cx="168" cy="265" r="4" fill="#b98789"/>
+      <!-- 香座 -->
+      <g id="stand" class=""><rect x="296" y="258" width="62" height="8" rx="2" fill="#8f7157"/><rect x="302" y="266" width="6" height="14" fill="#7a5f48"/><rect x="346" y="266" width="6" height="14" fill="#7a5f48"/><path d="M304 252Q327 276 350 252Z" fill="#6f7d79" stroke="#56635f" stroke-width="2"/><ellipse cx="327" cy="252" rx="23" ry="4" fill="#d8d0c2"/>
+        <g id="stick"><path d="M327 252L320 206" stroke="#a98767" stroke-width="3" stroke-linecap="round"/><circle id="tip" cx="320" cy="205" r="4" fill="#ff8a5c"/></g>
+        <g id="smoke" style="transform:translate(320px,198px)"><path d="M0 0q-9-12 0-24t0-24"/><path d="M0 0q9-12 0-24t0-24"/><path d="M0 0q-7-12 0-24t0-24"/></g></g>
+    </svg>
+  </div>
+
+  <p class="line" id="line" role="status" aria-live="polite"></p>
+  <div class="boxes" id="boxes"></div>
+  <div class="row"><button class="btn" type="button" id="light" disabled>Light the incense <span class="zh">點香</span></button><button class="btn" type="button" id="out" hidden>Put it out <span class="zh">熄香，揀另一款</span></button></div>
+</main>
+<p class="note">Just for fun and a quiet moment. All sounds are made in your browser.<span class="zh">純粹好玩，同一個安靜嘅時刻。所有聲音都係喺你部機即時合成。</span></p>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var S = [
+    { id: "egypt", en: "Frankincense", zh: "乳香", c: "Egypt", cz: "埃及", col: "#e0b872", sm: "#f3e3c4", snd: "sand",
+      n: ["Warm and resinous, burned in temples for thousands of years. Before you: the pyramids, and the whisper of sand.", "溫暖嘅樹脂香，神廟燒咗幾千年。窗外係金字塔，同沙粒輕輕嘅聲音。"] },
+    { id: "japan", en: "Agarwood", zh: "沉香", c: "Japan", cz: "日本", col: "#8b6a52", sm: "#cfc4b8", snd: "glass",
+      n: ["Deep, woody and calm, the scent of the Japanese way of incense. Before you: Mt Fuji, and a glass wind chime.", "深沉木香，好安定，日本香道常用。窗外係富士山，同玻璃風鈴聲。"] },
+    { id: "france", en: "Lavender", zh: "薰衣草", c: "France", cz: "法國", col: "#b5a3c4", sm: "#d9cfe6", snd: "cafe",
+      n: ["Soft and clean, like a summer field. Before you: the Eiffel Tower, and a café humming nearby.", "柔和乾淨，似夏天嘅花田。窗外係巴黎鐵塔，旁邊有間咖啡店嘈嘈雜雜。"] },
+    { id: "uk", en: "Rose", zh: "玫瑰", c: "England", cz: "英國", col: "#d9a5ad", sm: "#f1d3d8", snd: "breeze",
+      n: ["Gentle and warm, like a garden after rain. Before you: the rocky edges of the Peak District, and a soft breeze.", "溫柔暖和，似雨後嘅花園。窗外係德比郡峰區嘅岩石山景，同輕輕嘅微風。"] },
+    { id: "hk", en: "Jasmine", zh: "茉莉", c: "Hong Kong", cz: "香港", col: "#efe6c8", sm: "#f6f0dc", snd: "ferry",
+      n: ["Sweet and light, like a cup of jasmine tea. Before you: Victoria Harbour at night, and a ferry horn.", "清甜輕盈，似一杯茉莉花茶。窗外係維多利亞港夜景，同渡輪嘅汽笛聲。"] }
+  ];
+  var sel = -1, lit = false, timers = [], amb = null;
+  var room = $("room"), line = $("line"), light = $("light"), out = $("out"), boxes = $("boxes");
+  function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+  function say(en, zh) { line.innerHTML = "<span></span><span class='zh'></span>"; line.children[0].textContent = en; line.children[1].textContent = zh; }
+
+  S.forEach(function (s, i) {
+    var b = document.createElement("button"); b.type = "button"; b.className = "bx"; b.style.setProperty("--c", s.col); b.setAttribute("aria-pressed", "false");
+    b.innerHTML = "<i></i><b>" + s.en + '</b><span class="zh">' + s.zh + "</span><span>" + s.c + '</span><span class="zh">' + s.cz + "</span>";
+    b.addEventListener("click", function () {
+      if (lit) return; sel = i;
+      [].forEach.call(boxes.children, function (x, j) { x.setAttribute("aria-pressed", String(j === i)); });
+      room.classList.add("has"); $("smoke").style.setProperty("--sm", s.sm); $("tip").setAttribute("fill", "#ff8a5c");
+      light.disabled = false; say("You chose " + s.en + " from " + s.c + ".", "你揀咗" + s.c + "嘅" + s.zh + "。");
+    });
+    boxes.appendChild(b);
+  });
+  say("Choose an incense box below.", "喺下面揀一盒香。");
+
+  /* ===== 聲音（可有可無，即時合成） ===== */
+  var ctx = null, noiseBuf = null, soundOn = false, unlocked = false;
+  function silentWav() {
+    var n = 800, b = new Uint8Array(44 + n), v = new DataView(b.buffer);
+    function w(o, t) { for (var i = 0; i < t.length; i++) v.setUint8(o + i, t.charCodeAt(i)); }
+    w(0, "RIFF"); v.setUint32(4, 36 + n, true); w(8, "WAVEfmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); w(36, "data"); v.setUint32(40, n, true);
+    for (var i = 0; i < n; i++) b[44 + i] = 128;
+    return URL.createObjectURL(new Blob([b], { type: "audio/wav" }));
+  }
+  function ac() {
+    try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {}
+    if (!unlocked) { unlocked = true; try { new Audio(silentWav()).play().catch(function () {}); } catch (e) {} }
+    if (!ctx) {
+      var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
+      ctx = new AC(); var n = ctx.sampleRate; noiseBuf = ctx.createBuffer(1, n, n);
+      var d = noiseBuf.getChannelData(0); for (var i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+      var u = ctx.createBufferSource(); u.buffer = ctx.createBuffer(1, 1, 22050); u.connect(ctx.destination); u.start(0);
+    }
+    if (ctx.state === "suspended") ctx.resume(); return ctx;
+  }
+  function tone(t, f0, dur, gain, type, dest) {
+    var o = ctx.createOscillator(), g = ctx.createGain(); o.type = type || "sine"; o.frequency.setValueAtTime(f0, t);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(gain, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(dest || master); o.start(t); o.stop(t + dur + 0.05);
+  }
+  var master = null, bedNode = null;
+  function bed(type, f, q, g) {
+    var s = ctx.createBufferSource(); s.buffer = noiseBuf; s.loop = true;
+    var fl = ctx.createBiquadFilter(); fl.type = type; fl.frequency.value = f; fl.Q.value = q;
+    var gn = ctx.createGain(); gn.gain.value = g; s.connect(fl); fl.connect(gn); gn.connect(master); s.start(); bedNode = { s: s, g: gn }; return gn;
+  }
+  function every(fn, a, b) { var stop = false; (function go() { if (stop) return; fn(); timers.push(setTimeout(go, a + Math.random() * (b - a))); })(); return function () { stop = true; }; }
+  function swell(gn, lo, hi, ms) { var id = setInterval(function () { gn.gain.linearRampToValueAtTime(lo + Math.random() * (hi - lo), ctx.currentTime + ms / 1000); }, ms); timers.push(id); }
+  var AMB = {
+    sand: function () { var g = bed("bandpass", 1800, 0.5, 0.03); swell(g, 0.012, 0.05, 1500); },
+    glass: function () { every(function () { var t = ctx.currentTime, f = 2300 + Math.random() * 1700; tone(t, f, 2, 0.05, "sine"); tone(t, f * 2.4, 1.2, 0.02, "sine"); tone(t + 0.12, f * 1.25, 1.6, 0.03, "sine"); }, 900, 2600); },
+    cafe: function () { var g = bed("bandpass", 650, 0.6, 0.035); swell(g, 0.02, 0.05, 900); every(function () { var t = ctx.currentTime; tone(t, 3300, 0.14, 0.05, "sine"); tone(t, 4900, 0.08, 0.03, "sine"); }, 2200, 4800); },
+    breeze: function () { var g = bed("bandpass", 520, 0.4, 0.035); swell(g, 0.012, 0.07, 2200); },
+    ferry: function () {
+      var g = bed("lowpass", 480, 0.7, 0.03); swell(g, 0.015, 0.045, 1800);
+      every(function () { var t = ctx.currentTime; [130, 196].forEach(function (f) { var o = ctx.createOscillator(), fl = ctx.createBiquadFilter(), gn = ctx.createGain(); o.type = "sawtooth"; o.frequency.value = f; fl.type = "lowpass"; fl.frequency.value = 600; gn.gain.setValueAtTime(0.0001, t); gn.gain.linearRampToValueAtTime(0.07, t + 0.2); gn.gain.linearRampToValueAtTime(0.0001, t + 1.5); o.connect(fl); fl.connect(gn); gn.connect(master); o.start(t); o.stop(t + 1.6); }); }, 6500, 10000);
+    }
+  };
+  function startAmb(name) {
+    if (!soundOn || !ctx) return;
+    master = ctx.createGain(); master.gain.setValueAtTime(0.0001, ctx.currentTime); master.gain.linearRampToValueAtTime(1, ctx.currentTime + 1.5); master.connect(ctx.destination);
+    try { AMB[name](); } catch (e) {}
+  }
+  function stopAmb() {
+    timers.forEach(function (x) { clearTimeout(x); clearInterval(x); }); timers = [];
+    if (master) { var m = master, b = bedNode; m.gain.cancelScheduledValues(ctx.currentTime); m.gain.setValueAtTime(m.gain.value, ctx.currentTime); m.gain.linearRampToValueAtTime(0.0001, ctx.currentTime + 0.8); setTimeout(function () { try { if (b) b.s.stop(); m.disconnect(); } catch (e) {} }, 1000); master = null; bedNode = null; }
+  }
+  $("sound").addEventListener("click", function () {
+    soundOn = !soundOn; if (soundOn) ac();
+    this.textContent = soundOn ? "Sound On" : "Sound Off"; this.classList.toggle("on", soundOn); this.setAttribute("aria-pressed", String(soundOn));
+    if (!soundOn) stopAmb(); else if (lit && room.classList.contains("open")) startAmb(S[sel].snd);
+  });
+
+  /* ===== 點香、開門 ===== */
+  light.addEventListener("click", function () {
+    if (sel < 0 || lit) return; lit = true; light.hidden = true; out.hidden = false;
+    [].forEach.call(boxes.children, function (x) { x.disabled = true; });
+    var s = S[sel]; room.classList.add("lit");
+    say("The incense is lit… " + s.en + ".", "香點起喇…" + s.zh + "。");
+    later(function () {
+      room.classList.add("open"); document.getElementById("v-" + s.id).classList.add("on");
+      say(s.n[0], s.n[1]); startAmb(s.snd);
+    }, 2200);
+  });
+  out.addEventListener("click", function () {
+    stopAmb(); lit = false; room.classList.remove("lit", "open", "has");
+    [].forEach.call(document.querySelectorAll(".sc"), function (x) { x.classList.remove("on"); });
+    [].forEach.call(boxes.children, function (x) { x.disabled = false; x.setAttribute("aria-pressed", "false"); });
+    sel = -1; light.hidden = false; light.disabled = true; out.hidden = true;
+    say("The door slides closed. Choose another incense.", "門慢慢閂返。揀另一款香啦。");
+  });
+})();
+</script>
+</body>
+</html>
