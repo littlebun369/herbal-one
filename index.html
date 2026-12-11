@@ -2332,6 +2332,7 @@ function serveHerb(herbName, drawer) {
   const data = herbData[herbName];
   if (!data) return;
     if (isBrewing) return;
+    playDrawerSound();
   isBrewing = true;
   setTimeout(() => { isBrewing = false; }, 3200);
 
