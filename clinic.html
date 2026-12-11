@@ -780,6 +780,7 @@ function say(en, zh) {
   bubble.classList.remove("is-in");
   void bubble.offsetWidth;
   bubble.classList.add("is-in");
+    bubble.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
 function showSnack() {
